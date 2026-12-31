@@ -1,0 +1,1695 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="light">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Teorema de Pitágoras · Demostraciones y Problemas</title>
+<style>
+  :root {
+    --bg: #eef0ff;
+    --card: #ffffff;
+    --st: #f5f7ff;
+    --tx: #1e1b4b;
+    --mut: #5b5e85;
+    --bd: #d6daf8;
+    --sh: 0 10px 28px rgba(79, 57, 246, 0.10);
+    --ac: #6d4aff;
+    --ac2: #a855f7;
+    --pk: #ff4fa3;
+    --a-col: #ef4444;
+    --a-soft: rgba(239, 68, 68, 0.13);
+    --b-col: #3b82f6;
+    --b-soft: rgba(59, 130, 246, 0.13);
+    --c-col: #7c3aed;
+    --c-soft: rgba(124, 58, 237, 0.14);
+    --ok: #10b981;
+    --ok-soft: rgba(16, 185, 129, 0.14);
+    --warn: #f59e0b;
+    --warn-soft: rgba(245, 158, 11, 0.15);
+    --tri: #f59e0b;
+    --tri-soft: rgba(252, 211, 77, 0.34);
+    --err: #dc2626;
+    --err-soft: rgba(220, 38, 38, 0.12);
+    --svg-bg: #fafbff;
+    --ui-scale: 1;
+  }
+
+  [data-theme="dark"] {
+    --bg: #0f1224;
+    --card: #181d36;
+    --st: #202646;
+    --tx: #f1f3ff;
+    --mut: #a5acd6;
+    --bd: #2e3660;
+    --sh: 0 12px 32px rgba(0, 0, 0, 0.42);
+    --ac: #8b72ff;
+    --ac2: #c084fc;
+    --pk: #f472b6;
+    --a-col: #f87171;
+    --a-soft: rgba(248, 113, 113, 0.22);
+    --b-col: #60a5fa;
+    --b-soft: rgba(96, 165, 250, 0.22);
+    --c-col: #a78bfa;
+    --c-soft: rgba(167, 139, 250, 0.24);
+    --ok: #34d399;
+    --ok-soft: rgba(52, 211, 153, 0.20);
+    --warn: #fbbf24;
+    --warn-soft: rgba(251, 191, 36, 0.20);
+    --tri: #fbbf24;
+    --tri-soft: rgba(251, 191, 36, 0.24);
+    --err: #f87171;
+    --err-soft: rgba(248, 113, 113, 0.20);
+    --svg-bg: #13172d;
+  }
+
+  * { box-sizing: border-box; }
+
+  html, body {
+    margin: 0;
+    padding: 0;
+    background: var(--bg);
+    color: var(--tx);
+    font-family: system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    overflow-x: hidden;
+    touch-action: pan-y;
+    line-height: 1.45;
+    font-size: calc(16px * var(--ui-scale));
+  }
+
+  /* ==================== ENCABEZADO ==================== */
+  .hero {
+    background: linear-gradient(120deg, #6d4aff, #a855f7 52%, #ff4fa3);
+    color: #fff;
+    padding: 12px 18px;
+    box-shadow: 0 6px 22px rgba(109, 74, 255, 0.25);
+  }
+  .hero-in {
+    width: 100%;
+    max-width: 100%;
+    margin: 0 auto;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+  }
+  .hero-title h1 {
+    margin: 0;
+    font-size: clamp(1.08rem, 2.3vw, 1.48rem);
+    font-weight: 900;
+    letter-spacing: -0.02em;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .hero-title p {
+    margin: 2px 0 0;
+    font-size: clamp(0.78rem, 1.5vw, 0.92rem);
+    opacity: 0.94;
+    font-weight: 500;
+  }
+  .hero-btns {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .ui-zoom-group {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    background: rgba(255, 255, 255, 0.18);
+    border: 1.5px solid rgba(255, 255, 255, 0.45);
+    border-radius: 10px;
+    padding: 2px 6px;
+  }
+  .ui-zoom-btn {
+    font: inherit;
+    font-weight: 900;
+    font-size: 0.85rem;
+    padding: 3px 9px;
+    min-height: 30px;
+    min-width: 34px;
+    border-radius: 7px;
+    border: 1px solid rgba(255, 255, 255, 0.4);
+    background: rgba(255, 255, 255, 0.2);
+    color: #fff;
+    cursor: pointer;
+  }
+  .ui-zoom-btn:hover { background: rgba(255, 255, 255, 0.35); }
+  .ui-zoom-pct {
+    font-size: 0.82rem;
+    font-weight: 900;
+    color: #fff;
+    min-width: 44px;
+    text-align: center;
+  }
+  .icon-btn {
+    background: rgba(255, 255, 255, 0.20);
+    color: #fff;
+    border: 1.5px solid rgba(255, 255, 255, 0.38);
+    border-radius: 12px;
+    min-width: 40px;
+    height: 40px;
+    padding: 0 10px;
+    font-size: 1.05rem;
+    font-weight: 800;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    transition: transform 0.15s, background 0.15s;
+  }
+  .icon-btn:hover { background: rgba(255, 255, 255, 0.32); transform: translateY(-1px); }
+  .icon-btn:active { transform: scale(0.95); }
+
+  /* ==================== CONTENEDOR 100% ANCHO Y PESTAÑAS ==================== */
+  .wrap {
+    width: 100%;
+    max-width: 100%;
+    margin: 0 auto;
+    padding: 14px 16px 40px;
+  }
+
+  .main-tabs {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 9px;
+    margin-bottom: 14px;
+  }
+  @media (max-width: 820px) {
+    .main-tabs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  .main-tab {
+    font: inherit;
+    font-weight: 800;
+    font-size: clamp(0.82rem, 1.45vw, 0.96rem);
+    padding: 11px 10px;
+    border-radius: 15px;
+    border: 2px solid var(--bd);
+    background: var(--card);
+    color: var(--mut);
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    gap: 6px;
+    box-shadow: var(--sh);
+    transition: all 0.18s;
+  }
+  .main-tab:hover { border-color: var(--ac); color: var(--tx); }
+  .main-tab.active {
+    background: linear-gradient(120deg, #6d4aff, #a855f7 55%, #ff4fa3);
+    color: #fff;
+    border-color: transparent;
+    box-shadow: 0 8px 20px rgba(109, 74, 255, 0.28);
+  }
+
+  .tab-panel { display: none; }
+  .tab-panel.active { display: block; animation: fadeIn 0.2s ease; }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(4px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* ==================== TARJETAS Y BOTONES ==================== */
+  .card {
+    background: var(--card);
+    border: 1.5px solid var(--bd);
+    border-radius: 20px;
+    padding: 14px;
+    box-shadow: var(--sh);
+  }
+  .side-stack {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .sec-title {
+    margin: 0 0 8px;
+    font-size: 0.96rem;
+    font-weight: 900;
+    color: var(--tx);
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .btn-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    justify-content: center;
+  }
+  button.btn {
+    font: inherit;
+    font-weight: 800;
+    font-size: 0.88rem;
+    padding: 9px 14px;
+    border-radius: 12px;
+    border: 1.8px solid var(--bd);
+    background: var(--card);
+    color: var(--tx);
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    transition: all 0.16s;
+  }
+  button.btn:hover:not(:disabled) { border-color: var(--ac); transform: translateY(-1px); }
+  button.btn:active:not(:disabled) { transform: scale(0.97); }
+  button.btn:disabled { opacity: 0.45; cursor: not-allowed; }
+  button.btn.primary {
+    background: linear-gradient(120deg, #6d4aff, #a855f7);
+    color: #fff;
+    border-color: transparent;
+    box-shadow: 0 5px 14px rgba(109, 74, 255, 0.26);
+  }
+  button.btn.success {
+    background: linear-gradient(120deg, #059669, #10b981);
+    color: #fff;
+    border-color: transparent;
+    box-shadow: 0 5px 14px rgba(5, 150, 105, 0.26);
+  }
+  button.btn.hint-btn {
+    background: var(--warn-soft);
+    border-color: var(--warn);
+    color: var(--warn);
+  }
+  button.btn.sm { padding: 6px 11px; font-size: 0.82rem; border-radius: 10px; }
+
+  .demo-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 14px;
+  }
+  .demo-pill {
+    font: inherit;
+    font-weight: 800;
+    font-size: 0.86rem;
+    padding: 9px 12px;
+    border-radius: 14px;
+    border: 1.8px solid var(--bd);
+    background: var(--card);
+    color: var(--tx);
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    transition: all 0.18s;
+    flex: 1 1 auto;
+    justify-content: center;
+  }
+  .demo-pill .num {
+    width: 24px;
+    height: 24px;
+    border-radius: 8px;
+    background: var(--st);
+    color: var(--ac);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.82rem;
+    font-weight: 900;
+  }
+  .demo-pill:hover { border-color: var(--ac); transform: translateY(-1px); }
+  .demo-pill.active {
+    background: linear-gradient(120deg, #6d4aff, #a855f7);
+    color: #fff;
+    border-color: transparent;
+    box-shadow: 0 6px 16px rgba(109, 74, 255, 0.28);
+  }
+  .demo-pill.active .num { background: rgba(255, 255, 255, 0.24); color: #fff; }
+
+  /* ==================== GRIDS 2 COLUMNAS ==================== */
+  .geo-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.45fr) minmax(310px, 0.9fr);
+    gap: 14px;
+    align-items: start;
+  }
+  .alg-grid {
+    display: grid;
+    grid-template-columns: minmax(290px, 0.92fr) minmax(0, 1.28fr);
+    gap: 14px;
+    align-items: start;
+  }
+  .prob-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.05fr) minmax(0, 1.15fr);
+    gap: 14px;
+    align-items: start;
+  }
+  @media (max-width: 900px) {
+    .geo-grid, .alg-grid, .prob-grid { grid-template-columns: 1fr; }
+  }
+
+  /* ==================== LIENZO SVG Y PANTALLA COMPLETA ==================== */
+  .stage-box {
+    background: var(--svg-bg);
+    border: 1.5px solid var(--bd);
+    border-radius: 16px;
+    position: relative;
+    overflow: hidden;
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    min-height: 290px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .stage-box svg {
+    width: 100%;
+    height: 100%;
+    display: block;
+    user-select: none;
+  }
+  .stage-badge {
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    background: var(--card);
+    border: 1.5px solid var(--bd);
+    border-radius: 10px;
+    padding: 5px 10px;
+    font-size: 0.82rem;
+    font-weight: 800;
+    color: var(--tx);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+    pointer-events: none;
+  }
+  .counter-badge {
+    position: absolute;
+    bottom: 10px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: var(--card);
+    border: 1.5px solid var(--bd);
+    border-radius: 12px;
+    padding: 6px 14px;
+    font-size: 0.88rem;
+    font-weight: 900;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.12);
+    white-space: nowrap;
+  }
+  .geo-card.fs-geo {
+    position: fixed;
+    inset: 0;
+    z-index: 9990;
+    width: 100vw;
+    height: 100vh;
+    border-radius: 0;
+    border: none;
+    padding: 14px 18px;
+    display: flex;
+    flex-direction: column;
+    overflow-y: auto;
+    background: var(--card);
+  }
+  .geo-card.fs-geo .stage-box {
+    flex: 1 1 auto;
+    aspect-ratio: auto;
+    min-height: 55vh;
+  }
+  .fs-geo-close { display: none; }
+  .geo-card.fs-geo .fs-geo-close { display: inline-flex; }
+  .geo-card.fs-geo .fs-geo-open { display: none; }
+
+  /* ==================== CONTROLES ANIMACIÓN Y CATETOS ==================== */
+  .anim-bar {
+    margin-top: 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    background: var(--st);
+    border: 1.5px solid var(--bd);
+    border-radius: 14px;
+    padding: 12px;
+  }
+  .slider-row { display: flex; align-items: center; gap: 10px; }
+  .slider-row label { font-size: 0.86rem; font-weight: 800; color: var(--mut); white-space: nowrap; }
+  .slider-row input[type="range"] { flex: 1; accent-color: var(--ac); height: 10px; cursor: pointer; }
+  .pct-pill {
+    min-width: 52px;
+    text-align: center;
+    font-size: 0.84rem;
+    font-weight: 900;
+    color: var(--ac);
+    background: var(--card);
+    border: 1.5px solid var(--bd);
+    border-radius: 8px;
+    padding: 3px 6px;
+  }
+
+  .cat-ctrl { display: flex; flex-direction: column; gap: 9px; }
+  .cat-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background: var(--st);
+    padding: 8px 10px;
+    border-radius: 12px;
+    border: 1.5px solid var(--bd);
+  }
+  .cat-tag { font-weight: 900; font-size: 0.92rem; min-width: 74px; }
+  .cat-tag.a { color: var(--a-col); }
+  .cat-tag.b { color: var(--b-col); }
+  .cat-row input[type="range"] { flex: 1; cursor: pointer; }
+  .cat-row input.a-rng { accent-color: var(--a-col); }
+  .cat-row input.b-rng { accent-color: var(--b-col); }
+  .cat-val { min-width: 40px; text-align: center; font-weight: 900; font-size: 0.96rem; padding: 3px 6px; border-radius: 8px; }
+  .cat-val.a { background: var(--a-soft); color: var(--a-col); }
+  .cat-val.b { background: var(--b-soft); color: var(--b-col); }
+
+  .terna-row { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 2px; align-items: center; }
+  .terna-btn {
+    font: inherit;
+    font-size: 0.8rem;
+    font-weight: 800;
+    padding: 6px 10px;
+    border-radius: 10px;
+    border: 1.5px solid var(--bd);
+    background: var(--st);
+    color: var(--tx);
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+  .terna-btn:hover, .terna-btn.active { background: var(--ac); color: #fff; border-color: transparent; }
+
+  .unit-note {
+    margin-top: 4px;
+    font-size: 0.8rem;
+    font-weight: 700;
+    color: var(--c-col);
+    background: var(--c-soft);
+    padding: 6px 9px;
+    border-radius: 9px;
+    display: none;
+  }
+
+  .live-eq {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    background: var(--st);
+    border: 1.5px solid var(--bd);
+    border-radius: 14px;
+    padding: 10px 8px;
+    font-weight: 900;
+    font-size: 1.15rem;
+  }
+  .pill-a { background: var(--a-soft); color: var(--a-col); padding: 4px 10px; border-radius: 9px; }
+  .pill-b { background: var(--b-soft); color: var(--b-col); padding: 4px 10px; border-radius: 9px; }
+  .pill-c { background: var(--c-soft); color: var(--c-col); padding: 4px 10px; border-radius: 9px; }
+  .live-sub { text-align: center; font-size: 0.9rem; color: var(--mut); font-weight: 700; margin-top: 6px; }
+
+  .explain-box {
+    background: var(--st);
+    border-left: 4px solid var(--ac);
+    border-radius: 12px;
+    padding: 12px 13px;
+    font-size: 0.94rem;
+    color: var(--tx);
+  }
+  .explain-box h4 { margin: 0 0 6px; font-size: 0.98rem; color: var(--ac); font-weight: 900; }
+  .explain-box p { margin: 0 0 6px; }
+  .explain-box p:last-child { margin-bottom: 0; }
+
+  /* ==================== PESTAÑA 2: ALGEBRAICA ==================== */
+  .reto-bar { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; align-items: center; justify-content: space-between; }
+  .reto-pills { display: flex; flex-wrap: wrap; gap: 8px; }
+  .step-progress { display: flex; align-items: center; gap: 6px; }
+  .step-dot {
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    border: 2px solid var(--bd);
+    background: var(--card);
+    color: var(--mut);
+    font-weight: 900;
+    font-size: 0.84rem;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s;
+  }
+  .step-dot.current { border-color: var(--ac); background: var(--ac); color: #fff; transform: scale(1.1); }
+  .step-dot.done { border-color: var(--ok); background: var(--ok); color: #fff; }
+
+  .frac { display: inline-flex; flex-direction: column; align-items: center; vertical-align: middle; line-height: 1.1; margin: 0 2px; font-size: 0.92em; }
+  .frac .num { padding: 0 4px 2px; border-bottom: 2px solid currentColor; }
+  .frac .den { padding: 2px 4px 0; }
+
+  .alg-step-card { background: var(--st); border: 2px solid var(--bd); border-radius: 16px; padding: 13px; margin-bottom: 11px; transition: all 0.22s; }
+  .alg-step-card.active { border-color: var(--ac); background: var(--card); box-shadow: 0 8px 22px rgba(109, 74, 255, 0.13); }
+  .alg-step-card.completed { border-color: var(--ok); background: var(--card); }
+  .alg-step-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 8px; }
+  .alg-step-title { font-weight: 900; font-size: 0.96rem; color: var(--ac); display: flex; align-items: center; gap: 6px; }
+  .alg-step-card.completed .alg-step-title { color: var(--ok); }
+  .alg-inst { font-size: 0.9rem; color: var(--mut); margin: 0 0 10px; font-weight: 600; }
+
+  .eq-line {
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: center;
+    gap: 8px; padding: 12px 10px; background: var(--st); border-radius: 14px;
+    border: 1.5px solid var(--bd); font-size: 1.12rem; font-weight: 900;
+  }
+  .eq-ref {
+    text-align: center; font-size: 0.96rem; font-weight: 800; color: var(--mut);
+    margin-bottom: 8px; padding: 6px 10px; background: var(--st); border-radius: 10px; border: 1px dashed var(--bd);
+  }
+
+  .drop-slot {
+    min-width: 108px; min-height: 48px; padding: 6px 11px; border-radius: 12px;
+    border: 2.2px dashed var(--ac); background: var(--card); color: var(--mut);
+    display: inline-flex; flex-direction: column; align-items: center; justify-content: center;
+    font-size: 0.8rem; font-weight: 800; text-align: center; cursor: pointer; transition: all 0.18s;
+  }
+  .drop-slot.over { background: rgba(109, 74, 255, 0.14); transform: scale(1.04); border-style: solid; }
+  .drop-slot.filled { border-style: solid; border-color: var(--ok); background: var(--ok-soft); color: var(--tx); font-size: 1.08rem; cursor: default; animation: popIn 0.25s ease; }
+  .drop-slot.shake { animation: shake 0.35s ease; border-color: var(--err); background: var(--err-soft); }
+
+  @keyframes popIn { 0% { transform: scale(0.9); } 60% { transform: scale(1.06); } 100% { transform: scale(1); } }
+  @keyframes shake { 0%, 100% { transform: translateX(0); } 25% { transform: translateX(-6px); } 50% { transform: translateX(6px); } 75% { transform: translateX(-4px); } }
+
+  .chip-tray { display: flex; flex-wrap: wrap; gap: 9px; justify-content: center; margin-top: 12px; padding: 10px; background: var(--st); border-radius: 14px; border: 1.5px solid var(--bd); }
+  .alg-chip {
+    font: inherit; font-weight: 900; font-size: 1rem; padding: 9px 14px; border-radius: 12px;
+    border: 2px solid var(--ac); background: var(--card); color: var(--tx); cursor: grab;
+    user-select: none; touch-action: none; display: inline-flex; align-items: center; justify-content: center;
+    box-shadow: 0 4px 10px rgba(109, 74, 255, 0.14); transition: transform 0.15s, box-shadow 0.15s, border-color 0.15s;
+  }
+  .alg-chip:hover { transform: translateY(-2px); box-shadow: 0 6px 14px rgba(109, 74, 255, 0.22); }
+  .alg-chip.selected { border-color: var(--pk); box-shadow: 0 0 0 4px rgba(255, 79, 163, 0.28); transform: scale(1.05); }
+  .alg-chip.used { opacity: 0.28; pointer-events: none; transform: scale(0.94); }
+  .alg-chip.col-a { border-color: var(--a-col); color: var(--a-col); background: var(--a-soft); }
+  .alg-chip.col-b { border-color: var(--b-col); color: var(--b-col); background: var(--b-soft); }
+  .alg-chip.col-c { border-color: var(--c-col); color: var(--c-col); background: var(--c-soft); }
+
+  .cancel-term {
+    display: inline-flex; align-items: center; justify-content: center; padding: 6px 12px;
+    border-radius: 11px; border: 2px dashed var(--warn); background: var(--warn-soft);
+    color: var(--warn); cursor: grab; user-select: none; touch-action: none; transition: all 0.2s;
+  }
+  .cancel-term:hover, .cancel-term.picked { transform: scale(1.07); border-style: solid; box-shadow: 0 0 0 4px rgba(217, 119, 6, 0.26); }
+  .cancel-term.canceled { text-decoration: line-through; text-decoration-thickness: 3px; text-decoration-color: var(--err); opacity: 0.45; border-color: var(--err); background: var(--err-soft); color: var(--err); cursor: default; transform: scale(0.95); }
+
+  .drag-ghost { position: fixed; z-index: 9999; pointer-events: none; transform: translate(-50%, -50%) scale(1.08); opacity: 0.94; box-shadow: 0 14px 30px rgba(109, 74, 255, 0.34); }
+  .feedback { margin-top: 10px; padding: 9px 12px; border-radius: 12px; font-size: 0.88rem; font-weight: 700; display: none; }
+  .feedback.show { display: block; animation: fadeIn 0.2s ease; }
+  .feedback.ok { background: var(--ok-soft); color: var(--ok); border: 1.5px solid var(--ok); }
+  .feedback.err { background: var(--err-soft); color: var(--err); border: 1.5px solid var(--err); }
+  .feedback.info { background: var(--warn-soft); color: var(--warn); border: 1.5px solid var(--warn); }
+
+  .victory-box { background: linear-gradient(135deg, rgba(5, 150, 105, 0.13), rgba(109, 74, 255, 0.13)); border: 2px solid var(--ok); border-radius: 16px; padding: 15px; text-align: center; margin-top: 10px; }
+  .victory-box h3 { margin: 0 0 6px; color: var(--ok); font-size: 1.15rem; font-weight: 900; }
+  .victory-formula { font-size: 1.65rem; font-weight: 900; margin: 8px 0 12px; letter-spacing: 0.02em; }
+
+  /* ==================== PESTAÑAS 3 Y 4: PROBLEMAS ==================== */
+  .filter-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 10px; }
+  .filter-btn {
+    font: inherit; font-weight: 800; font-size: 0.86rem; padding: 8px 13px; border-radius: 12px;
+    border: 1.8px solid var(--bd); background: var(--card); color: var(--tx); cursor: pointer;
+    display: inline-flex; align-items: center; gap: 6px; box-shadow: var(--sh); transition: all 0.16s;
+  }
+  .filter-btn:hover { border-color: var(--ac); transform: translateY(-1px); }
+  .filter-btn.active { background: linear-gradient(120deg, #6d4aff, #a855f7); color: #fff; border-color: transparent; box-shadow: 0 5px 14px rgba(109, 74, 255, 0.26); }
+  .prob-toolbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 14px; background: var(--card); border: 1.5px solid var(--bd); border-radius: 18px; padding: 11px 14px; box-shadow: var(--sh); }
+  .prob-nav { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; flex: 1 1 320px; }
+  .prob-select { font: inherit; font-weight: 800; font-size: 0.88rem; padding: 8px 12px; border-radius: 12px; border: 1.8px solid var(--bd); background: var(--st); color: var(--tx); flex: 1 1 220px; min-width: 190px; cursor: pointer; }
+  .prob-select:focus { outline: none; border-color: var(--ac); }
+  .stats-pills { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+  .stat-pill { background: var(--st); border: 1.5px solid var(--bd); border-radius: 12px; padding: 6px 11px; font-size: 0.85rem; font-weight: 900; color: var(--tx); white-space: nowrap; }
+  .stat-pill.ok { background: var(--ok-soft); border-color: var(--ok); color: var(--ok); }
+  .stat-pill.ac { background: var(--c-soft); border-color: var(--c-col); color: var(--c-col); }
+  .stat-pill.warn { background: var(--warn-soft); border-color: var(--warn); color: var(--warn); }
+
+  .prob-statement { background: var(--st); border-left: 4px solid var(--ac); border-radius: 14px; padding: 13px 15px; margin-bottom: 12px; font-size: 1.02rem; font-weight: 600; color: var(--tx); }
+  .prob-tag { display: inline-flex; align-items: center; gap: 5px; font-size: 0.8rem; font-weight: 900; padding: 3px 10px; border-radius: 999px; background: var(--c-soft); color: var(--c-col); margin-bottom: 7px; }
+  .prob-tag.done { background: var(--ok-soft); color: var(--ok); }
+
+  .choice-row { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin: 8px 0; }
+  .choice-btn { font: inherit; font-weight: 800; font-size: 0.92rem; padding: 9px 13px; border-radius: 12px; border: 2px solid var(--bd); background: var(--card); color: var(--tx); cursor: pointer; transition: all 0.16s; flex: 1 1 120px; }
+  .choice-btn:hover:not(:disabled) { border-color: var(--ac); transform: translateY(-1px); }
+  .choice-btn.picked-ok { border-color: var(--ok); background: var(--ok-soft); color: var(--ok); }
+
+  .num-input { font: inherit; font-weight: 900; font-size: 1.05rem; width: 94px; padding: 8px 8px; border-radius: 11px; border: 2px solid var(--ac); background: var(--card); color: var(--tx); text-align: center; }
+  .num-input:focus { outline: none; box-shadow: 0 0 0 3px rgba(109, 74, 255, 0.22); }
+  .num-input.lg { width: 136px; font-size: 1.15rem; }
+
+  .solo-answer-box { background: var(--st); border: 2px solid var(--bd); border-radius: 16px; padding: 16px; display: flex; flex-direction: column; gap: 12px; }
+  .solo-input-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 10px; }
+  .unit-badge { font-weight: 900; font-size: 1.05rem; color: var(--mut); background: var(--card); border: 1.5px solid var(--bd); border-radius: 10px; padding: 7px 12px; }
+  .sol-reveal { background: var(--card); border: 1.8px solid var(--warn); border-radius: 14px; padding: 13px; font-size: 0.92rem; }
+  .sol-reveal h4 { margin: 0 0 8px; color: var(--warn); font-size: 0.96rem; }
+  .sol-line { font-weight: 800; padding: 4px 0; border-bottom: 1px dashed var(--bd); }
+  .sol-line:last-child { border-bottom: none; }
+
+  .legend-strip { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin-top: 10px; font-size: 0.82rem; font-weight: 800; }
+  .legend-dot { display: inline-flex; align-items: center; gap: 5px; padding: 4px 9px; border-radius: 9px; }
+  .legend-dot.a { background: var(--a-soft); color: var(--a-col); }
+  .legend-dot.b { background: var(--b-soft); color: var(--b-col); }
+  .legend-dot.c { background: var(--c-soft); color: var(--c-col); }
+
+  #confettiCanvas { position: fixed; inset: 0; width: 100vw; height: 100vh; pointer-events: none; z-index: 9500; }
+  .txt-a { color: var(--a-col); }
+  .txt-b { color: var(--b-col); }
+  .txt-c { color: var(--c-col); }
+  .txt-ok { color: var(--ok); }
+  .txt-warn { color: var(--warn); }
+</style>
+</head>
+<body>
+<canvas id="confettiCanvas"></canvas>
+
+<!-- ENCABEZADO -->
+<header class="hero">
+  <div class="hero-in">
+    <div class="hero-title">
+      <h1>📐 Teorema de Pitágoras · Demostraciones y Problemas</h1>
+      <p>a² + b² = c² · 5 demostraciones geométricas, demostración algebraica y 60 problemas interactivos</p>
+    </div>
+    <div class="hero-btns">
+      <div class="ui-zoom-group" title="Tamaño de letra para proyección en cañón">
+        <button type="button" class="ui-zoom-btn" id="uiZoomOut">A−</button>
+        <span class="ui-zoom-pct" id="uiZoomPct">100%</span>
+        <button type="button" class="ui-zoom-btn" id="uiZoomIn">A+</button>
+      </div>
+      <button type="button" class="icon-btn" id="btnTheme" title="Cambiar modo claro/oscuro">🌓</button>
+      <button type="button" class="icon-btn" id="btnSound" title="Activar o silenciar sonido">🔊</button>
+      <button type="button" class="icon-btn" id="btnFull" title="Pantalla completa">⛶</button>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <!-- NAVEGACIÓN PRINCIPAL DE 4 PESTAÑAS -->
+  <nav class="main-tabs" role="tablist">
+    <button type="button" class="main-tab active" data-tab="geo" role="tab" aria-selected="true">📐 Demostraciones Geométricas (5)</button>
+    <button type="button" class="main-tab" data-tab="alg" role="tab" aria-selected="false">🧩 Demostración Algebraica</button>
+    <button type="button" class="main-tab" data-tab="guided" role="tab" aria-selected="false">🖐️ Práctica Guiada (30)</button>
+    <button type="button" class="main-tab" data-tab="solo" role="tab" aria-selected="false">🏆 Modo Reto · Solo (30)</button>
+  </nav>
+
+  <!-- ==================== PESTAÑA 1: 5 DEMOSTRACIONES GEOMÉTRICAS ==================== -->
+  <section id="tab-geo" class="tab-panel active">
+    <div class="demo-pills" id="demoPills">
+      <button type="button" class="demo-pill active" data-demo="0"><span class="num">1</span> Bhaskara / Chou Pei</button>
+      <button type="button" class="demo-pill" data-demo="1"><span class="num">2</span> Disección de Perigal</button>
+      <button type="button" class="demo-pill" data-demo="2"><span class="num">3</span> Euclides (Cizallamiento)</button>
+      <button type="button" class="demo-pill" data-demo="3"><span class="num">4</span> Trapecio de Garfield</button>
+      <button type="button" class="demo-pill" data-demo="4"><span class="num">5</span> Cuadrícula Unitaria</button>
+    </div>
+
+    <div class="geo-grid">
+      <div class="card geo-card" id="geoCard">
+        <div class="stage-box">
+          <div class="stage-badge" id="stageBadge">1. Bhaskara / Chou Pei</div>
+          <svg id="geoSvg" viewBox="0 0 600 450" preserveAspectRatio="xMidYMid meet" aria-label="Demostración geométrica del Teorema de Pitágoras"></svg>
+          <div class="counter-badge" id="unitCounter" style="display:none"></div>
+        </div>
+
+        <div class="anim-bar">
+          <div class="slider-row">
+            <label for="animSlider">Progreso:</label>
+            <input type="range" id="animSlider" min="0" max="100" step="0.5" value="0" />
+            <span class="pct-pill" id="animPct">0%</span>
+          </div>
+          <div class="btn-row">
+            <button type="button" class="btn" id="btnPrevStep">◀ Paso anterior</button>
+            <button type="button" class="btn primary" id="btnPlay">▶ Animar</button>
+            <button type="button" class="btn" id="btnNextStep">Siguiente paso ▶</button>
+            <button type="button" class="btn sm" id="btnResetDemo">↺ Reiniciar</button>
+            <button type="button" class="btn primary fs-geo-open" id="btnFsGeo">⛶ Ampliar</button>
+            <button type="button" class="btn fs-geo-close" id="btnFsGeoClose">✕ Cerrar</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="side-stack">
+        <div class="card">
+          <h3 class="sec-title">🎛️ Ajusta los catetos del triángulo</h3>
+          <div class="cat-ctrl">
+            <div class="cat-row">
+              <span class="cat-tag a">Cateto a</span>
+              <input type="range" id="sliderA" class="a-rng" min="2" max="8" step="0.5" value="3" />
+              <span class="cat-val a" id="valA">3</span>
+            </div>
+            <div class="cat-row">
+              <span class="cat-tag b">Cateto b</span>
+              <input type="range" id="sliderB" class="b-rng" min="2" max="8" step="0.5" value="4" />
+              <span class="cat-val b" id="valB">4</span>
+            </div>
+            <div class="terna-row" id="quickTernas">
+              <span style="font-size:0.82rem;font-weight:800;color:var(--mut)">Ternas famosas:</span>
+              <button type="button" class="terna-btn active" data-a="3" data-b="4">3 - 4 - 5</button>
+              <button type="button" class="terna-btn" data-a="6" data-b="8">6 - 8 - 10</button>
+              <button type="button" class="terna-btn" data-a="5" data-b="12">5 - 12 - 13</button>
+              <button type="button" class="terna-btn" data-a="8" data-b="15">8 - 15 - 17</button>
+            </div>
+            <div class="unit-note" id="unitNote"></div>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3 class="sec-title">🔢 Comprobación Numérica en Vivo</h3>
+          <div class="live-eq" id="liveEq"></div>
+          <div class="live-sub" id="liveSub"></div>
+        </div>
+
+        <div class="card">
+          <h3 class="sec-title">💡 Explicación paso a paso</h3>
+          <div class="explain-box" id="geoExplain"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== PESTAÑA 2: DEMOSTRACIÓN ALGEBRAICA ==================== -->
+  <section id="tab-alg" class="tab-panel">
+    <div class="reto-bar">
+      <div class="reto-pills">
+        <button type="button" class="demo-pill active" data-reto="square"><span class="num">1</span> Cuadrado de lado (a + b)</button>
+        <button type="button" class="demo-pill" data-reto="garfield"><span class="num">2</span> Trapecio de Garfield</button>
+      </div>
+      <div class="step-progress" id="algStepDots" aria-label="Progreso de pasos"></div>
+    </div>
+
+    <div class="alg-grid">
+      <div class="side-stack">
+        <div class="card">
+          <h3 class="sec-title" id="algSvgTitle">🖼️ Figura sincronizada</h3>
+          <div class="stage-box" style="aspect-ratio: 1 / 1; min-height: 260px;">
+            <svg id="algSvg" viewBox="0 0 420 420" preserveAspectRatio="xMidYMid meet"></svg>
+          </div>
+          <div style="margin-top:10px" class="explain-box" id="algGuideBox"></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-bottom:10px">
+          <h3 class="sec-title" style="margin:0">✍️ Pizarra Algebraica (Arrastra o Toca)</h3>
+          <div style="display:flex;gap:6px;flex-wrap:wrap">
+            <button type="button" class="btn sm hint-btn" id="btnAlgHint">💡 Pista</button>
+            <button type="button" class="btn sm" id="btnResetAlg">↺ Reiniciar reto</button>
+          </div>
+        </div>
+        <div id="algWorkspace"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== PESTAÑA 3: PRÁCTICA GUIADA (30 PROBLEMAS) ==================== -->
+  <section id="tab-guided" class="tab-panel">
+    <div class="filter-bar" id="guidedFilters" role="group" aria-label="Filtrar problemas guiados">
+      <button type="button" class="filter-btn active" data-filter="all">📋 Todos (30)</button>
+      <button type="button" class="filter-btn" data-filter="hyp">🟣 Hipotenusa c</button>
+      <button type="button" class="filter-btn" data-filter="cat">🔴🔵 Catetos a o b</button>
+    </div>
+    <div class="prob-toolbar">
+      <div class="prob-nav">
+        <select id="guidedSelect" class="prob-select" aria-label="Seleccionar problema guiado"></select>
+        <button type="button" class="btn sm" id="btnGuidedPrev">◀ Anterior</button>
+        <button type="button" class="btn sm" id="btnGuidedNext">Siguiente ▶</button>
+        <button type="button" class="btn sm primary" id="btnGuidedRand">🎲 Aleatorio</button>
+      </div>
+      <div class="stats-pills">
+        <span class="stat-pill ok" id="guidedProgressPill">Completados: 0 / 30</span>
+      </div>
+    </div>
+
+    <div class="prob-grid">
+      <div class="card">
+        <div id="guidedTag" class="prob-tag">Problema 1 de 30</div>
+        <div id="guidedStatement" class="prob-statement"></div>
+        <div class="stage-box" style="aspect-ratio: 460 / 280; min-height: 235px;">
+          <svg id="guidedSvg" viewBox="0 0 460 280" preserveAspectRatio="xMidYMid meet"></svg>
+        </div>
+        <div class="legend-strip">
+          <span class="legend-dot a">● Cateto a (rojo)</span>
+          <span class="legend-dot b">● Cateto b (azul)</span>
+          <span class="legend-dot c">● Hipotenusa c (morado)</span>
+        </div>
+      </div>
+
+      <div class="card">
+        <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-bottom:10px">
+          <h3 class="sec-title" style="margin:0">🧭 Asistente Paso a Paso</h3>
+          <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap">
+            <div class="step-progress" id="guidedStepDots"></div>
+            <button type="button" class="btn sm" id="btnGuidedReset">↺ Reiniciar</button>
+          </div>
+        </div>
+        <div id="guidedWorkspace"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== PESTAÑA 4: MODO RETO · SOLO (30 PROBLEMAS) ==================== -->
+  <section id="tab-solo" class="tab-panel">
+    <div class="filter-bar" id="soloFilters" role="group" aria-label="Filtrar retos autónomos">
+      <button type="button" class="filter-btn active" data-filter="all">📋 Todos (30)</button>
+      <button type="button" class="filter-btn" data-filter="hyp">🟣 Hipotenusa c</button>
+      <button type="button" class="filter-btn" data-filter="cat">🔴🔵 Catetos a o b</button>
+    </div>
+    <div class="prob-toolbar">
+      <div class="prob-nav">
+        <select id="soloSelect" class="prob-select" aria-label="Seleccionar reto autónomo"></select>
+        <button type="button" class="btn sm" id="btnSoloPrev">◀ Anterior</button>
+        <button type="button" class="btn sm" id="btnSoloNext">Siguiente ▶</button>
+        <button type="button" class="btn sm primary" id="btnSoloRand">🎲 Reto aleatorio</button>
+      </div>
+      <div class="stats-pills">
+        <span class="stat-pill ok" id="soloSolvedPill">Resueltos: 0 / 30</span>
+        <span class="stat-pill ac" id="soloScorePill">Puntos: 0</span>
+        <span class="stat-pill warn" id="soloStreakPill">Racha: 🔥 0</span>
+      </div>
+    </div>
+
+    <div class="prob-grid">
+      <div class="card">
+        <div id="soloTag" class="prob-tag">Reto 1 de 30</div>
+        <div id="soloStatement" class="prob-statement"></div>
+        <div class="stage-box" style="aspect-ratio: 460 / 280; min-height: 235px;">
+          <svg id="soloSvg" viewBox="0 0 460 280" preserveAspectRatio="xMidYMid meet"></svg>
+        </div>
+        <div class="legend-strip">
+          <span class="legend-dot a">● Cateto a (rojo)</span>
+          <span class="legend-dot b">● Cateto b (azul)</span>
+          <span class="legend-dot c">● Hipotenusa c (morado)</span>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3 class="sec-title">🎯 Resuélvelo por tu cuenta</h3>
+        <div id="soloWorkspace"></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+  'use strict';
+
+  /* ==================== UTILIDADES MATEMÁTICAS ==================== */
+  function safeNum(v, fallback = 0) { return (typeof v === 'number' && Number.isFinite(v)) ? v : fallback; }
+  function fmtNum(n) {
+    const v = safeNum(n, 0);
+    const rounded = Math.round(v * 100) / 100;
+    return Number.isInteger(rounded) ? String(rounded) : Number(rounded.toFixed(2)).toString();
+  }
+  function parseUserNum(str) {
+    if (typeof str !== 'string') return NaN;
+    const clean = str.trim().replace(',', '.');
+    return clean ? Number(clean) : NaN;
+  }
+  function lerp(u, v, t) { return safeNum(u) + (safeNum(v) - safeNum(u)) * safeNum(t); }
+  function clamp01(x) { return Math.max(0, Math.min(1, safeNum(x, 0))); }
+  function easeInOut(t) { const c = clamp01(t); return c < 0.5 ? 2 * c * c : 1 - Math.pow(-2 * c + 2, 2) / 2; }
+  function ptsStr(pts) { return pts.map(p => `${safeNum(p[0]).toFixed(2)},${safeNum(p[1]).toFixed(2)}`).join(' '); }
+
+  /* ==================== WEB AUDIO API ==================== */
+  let soundOn = true, audioCtx = null;
+  function getAudio() {
+    try {
+      const AC = window.AudioContext || window.webkitAudioContext;
+      if (!AC) return null;
+      if (!audioCtx) audioCtx = new AC();
+      if (audioCtx.state === 'suspended') audioCtx.resume().catch(() => {});
+      return audioCtx;
+    } catch (e) { return null; }
+  }
+  function playTone(type) {
+    if (!soundOn) return;
+    try {
+      const ctx = getAudio(); if (!ctx) return; const now = ctx.currentTime;
+      if (type === 'click') {
+        const o = ctx.createOscillator(), g = ctx.createGain();
+        o.type = 'sine'; o.frequency.setValueAtTime(520, now); o.frequency.exponentialRampToValueAtTime(660, now + 0.06);
+        g.gain.setValueAtTime(0.06, now); g.gain.exponentialRampToValueAtTime(0.001, now + 0.07);
+        o.connect(g); g.connect(ctx.destination); o.start(now); o.stop(now + 0.08);
+      } else if (type === 'snap') {
+        const o = ctx.createOscillator(), g = ctx.createGain();
+        o.type = 'triangle'; o.frequency.setValueAtTime(440, now); o.frequency.exponentialRampToValueAtTime(880, now + 0.12);
+        g.gain.setValueAtTime(0.10, now); g.gain.exponentialRampToValueAtTime(0.001, now + 0.14);
+        o.connect(g); g.connect(ctx.destination); o.start(now); o.stop(now + 0.15);
+      } else if (type === 'error') {
+        const o = ctx.createOscillator(), g = ctx.createGain();
+        o.type = 'sawtooth'; o.frequency.setValueAtTime(220, now); o.frequency.linearRampToValueAtTime(160, now + 0.16);
+        g.gain.setValueAtTime(0.07, now); g.gain.exponentialRampToValueAtTime(0.001, now + 0.18);
+        o.connect(g); g.connect(ctx.destination); o.start(now); o.stop(now + 0.19);
+      } else if (type === 'win') {
+        [523.25, 659.25, 783.99, 1046.5].forEach((f, idx) => {
+          const o = ctx.createOscillator(), g = ctx.createGain();
+          o.type = 'triangle'; o.frequency.setValueAtTime(f, now + idx * 0.08);
+          g.gain.setValueAtTime(0.10, now + idx * 0.08); g.gain.exponentialRampToValueAtTime(0.001, now + idx * 0.08 + 0.25);
+          o.connect(g); g.connect(ctx.destination); o.start(now + idx * 0.08); o.stop(now + idx * 0.08 + 0.28);
+        });
+      }
+    } catch (e) {}
+  }
+
+  /* ==================== ESCALA GLOBAL A- / A+ Y PANTALLA COMPLETA ==================== */
+  let uiScale = 1;
+  function applyUiScale() {
+    document.documentElement.style.setProperty('--ui-scale', uiScale);
+    document.getElementById('uiZoomPct').textContent = Math.round(uiScale * 100) + '%';
+  }
+  document.getElementById('uiZoomIn').addEventListener('click', () => { playTone('click'); uiScale = Math.min(1.5, +(uiScale + 0.1).toFixed(2)); applyUiScale(); });
+  document.getElementById('uiZoomOut').addEventListener('click', () => { playTone('click'); uiScale = Math.max(0.8, +(uiScale - 0.1).toFixed(2)); applyUiScale(); });
+  document.getElementById('btnFsGeo').addEventListener('click', () => { playTone('click'); document.getElementById('geoCard').classList.add('fs-geo'); });
+  document.getElementById('btnFsGeoClose').addEventListener('click', () => { playTone('click'); document.getElementById('geoCard').classList.remove('fs-geo'); });
+
+  /* ==================== TEMA, SONIDO, PANTALLA COMPLETA Y PESTAÑAS ==================== */
+  function getThemeColors() {
+    const dark = document.documentElement.getAttribute('data-theme') === 'dark';
+    return {
+      dark,
+      a: dark ? '#f87171' : '#ef4444', aFill: dark ? 'rgba(248, 113, 113, 0.34)' : 'rgba(239, 68, 68, 0.24)',
+      b: dark ? '#60a5fa' : '#3b82f6', bFill: dark ? 'rgba(96, 165, 250, 0.34)' : 'rgba(59, 130, 246, 0.24)',
+      c: dark ? '#a78bfa' : '#7c3aed', cFill: dark ? 'rgba(167, 139, 250, 0.30)' : 'rgba(124, 58, 237, 0.22)',
+      ok: dark ? '#34d399' : '#10b981', warn: dark ? '#fbbf24' : '#f59e0b',
+      tri: dark ? '#fbbf24' : '#f59e0b', triFill: dark ? 'rgba(251, 191, 36, 0.32)' : 'rgba(252, 211, 77, 0.52)',
+      tx: dark ? '#f1f3ff' : '#1e1b4b', mut: dark ? '#a5acd6' : '#5b5e85',
+      card: dark ? '#181d36' : '#ffffff', grid: dark ? '#2e3660' : '#d6daf8'
+    };
+  }
+  document.getElementById('btnTheme').addEventListener('click', () => {
+    const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+    document.documentElement.setAttribute('data-theme', isDark ? 'light' : 'dark');
+    playTone('click'); renderGeo(); renderAlgSvg(); renderGuided(); renderSolo();
+  });
+  const btnSound = document.getElementById('btnSound');
+  btnSound.addEventListener('click', () => { soundOn = !soundOn; btnSound.textContent = soundOn ? '🔊' : '🔇'; if (soundOn) playTone('click'); });
+  document.getElementById('btnFull').addEventListener('click', () => {
+    playTone('click');
+    try { if (!document.fullscreenElement) document.documentElement.requestFullscreen?.()?.catch(() => {}); else document.exitFullscreen?.()?.catch(() => {}); } catch (e) {}
+  });
+  document.querySelectorAll('.main-tab').forEach(btn => {
+    btn.addEventListener('click', () => {
+      playTone('click');
+      const target = btn.dataset.tab;
+      document.querySelectorAll('.main-tab').forEach(b => { b.classList.toggle('active', b === btn); b.setAttribute('aria-selected', b === btn ? 'true' : 'false'); });
+      document.querySelectorAll('.tab-panel').forEach(p => p.classList.toggle('active', p.id === 'tab-' + target));
+      if (target === 'geo') renderGeo(); if (target === 'alg') renderAlgSvg(); if (target === 'guided') renderGuided(); if (target === 'solo') renderSolo();
+    });
+  });
+
+  /* ==================== CONFETI ==================== */
+  const confettiCanvas = document.getElementById('confettiCanvas');
+  const cCtx = confettiCanvas.getContext ? confettiCanvas.getContext('2d') : null;
+  let confettiAnim = null;
+  function launchConfetti(count = 75) {
+    if (!cCtx) return;
+    try {
+      confettiCanvas.width = window.innerWidth; confettiCanvas.height = window.innerHeight;
+      const colors = ['#6d4aff', '#ff4fa3', '#ef4444', '#3b82f6', '#10b981', '#f59e0b'];
+      const pieces = Array.from({ length: count }, () => ({ x: Math.random() * confettiCanvas.width, y: -20 - Math.random() * 120, w: 7 + Math.random() * 6, h: 5 + Math.random() * 5, vx: (Math.random() - 0.5) * 4, vy: 3 + Math.random() * 4, rot: Math.random() * Math.PI * 2, vrot: (Math.random() - 0.5) * 0.2, col: colors[Math.floor(Math.random() * colors.length)] }));
+      if (confettiAnim) cancelAnimationFrame(confettiAnim);
+      let frames = 0;
+      function tick() {
+        cCtx.clearRect(0, 0, confettiCanvas.width, confettiCanvas.height);
+        pieces.forEach(p => { p.x += p.vx; p.y += p.vy; p.vy += 0.06; p.rot += p.vrot; cCtx.save(); cCtx.translate(p.x, p.y); cCtx.rotate(p.rot); cCtx.fillStyle = p.col; cCtx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h); cCtx.restore(); });
+        frames++;
+        if (frames < 130) confettiAnim = requestAnimationFrame(tick);
+        else { cCtx.clearRect(0, 0, confettiCanvas.width, confettiCanvas.height); confettiAnim = null; }
+      }
+      tick();
+    } catch (e) {}
+  }
+
+  /* ==================== PESTAÑA 1: 5 DEMOSTRACIONES GEOMÉTRICAS ==================== */
+  const geoState = { demo: 0, a: 3, b: 4, t: 0, playing: false, target: 100, lastTime: null, rafId: null };
+  const geoSvg = document.getElementById('geoSvg'), animSlider = document.getElementById('animSlider'), animPct = document.getElementById('animPct');
+  const stageBadge = document.getElementById('stageBadge'), unitCounter = document.getElementById('unitCounter'), unitNote = document.getElementById('unitNote');
+  const sliderA = document.getElementById('sliderA'), sliderB = document.getElementById('sliderB'), valA = document.getElementById('valA'), valB = document.getElementById('valB');
+  const liveEq = document.getElementById('liveEq'), liveSub = document.getElementById('liveSub'), geoExplain = document.getElementById('geoExplain'), btnPlay = document.getElementById('btnPlay');
+
+  const DEMO_TITLES = ['1. Bhaskara / Chou Pei · Reacomodo en (a + b)²', '2. Disección de Perigal · Traslación pura de 5 piezas', '3. Demostración de Euclides · Cizallamiento', '4. Trapecio de Garfield · Suma de 3 triángulos', '5. Cuadrícula Unitaria · Conteo de cuadraditos 1×1'];
+  const DEMO_STOPS = [[0, 50, 100], [0, 25, 100], [0, 35, 70, 100], [0, 55, 100], [0, 40, 100]];
+
+  const isIntegerTriple = (a, b) => Number.isInteger(a) && Number.isInteger(b) && Number.isInteger(Math.sqrt(a * a + b * b));
+  function getActiveLegs() {
+    if (geoState.demo === 4) return isIntegerTriple(geoState.a, geoState.b) ? { a: geoState.a, b: geoState.b, snapped: false } : { a: 3, b: 4, snapped: true };
+    return { a: Math.max(1, geoState.a), b: Math.max(1, geoState.b), snapped: false };
+  }
+  function getUnitGridState(a, b, tNorm) {
+    const a2 = a * a, b2 = b * b, c2 = a2 + b2, c = Math.round(Math.sqrt(c2));
+    const spanA = Math.min(0.14, (0.40 / Math.max(1, a2)) * 3.0), spanB = Math.min(0.14, (0.60 / Math.max(1, b2)) * 3.0);
+    const localTs = new Array(c2); let movedA = 0, movedB = 0;
+    for (let i = 0; i < a2; i++) { const startT = a2 > 1 ? (i / (a2 - 1)) * (0.40 - spanA) : 0; const lt = tNorm >= 0.40 ? 1 : easeInOut(clamp01((tNorm - startT) / spanA)); localTs[i] = lt; if (lt >= 0.95) movedA++; }
+    for (let j = 0; j < b2; j++) { const startT = 0.40 + (b2 > 1 ? (j / (b2 - 1)) * (0.60 - spanB) : 0); const lt = tNorm >= 0.999 ? 1 : easeInOut(clamp01((tNorm - startT) / spanB)); localTs[a2 + j] = lt; if (lt >= 0.95) movedB++; }
+    return { a2, b2, c2, c, movedA, movedB, movedTotal: movedA + movedB, localTs };
+  }
+  function updateNumericBox(a, b) {
+    const a2 = a * a, b2 = b * b, c2 = a2 + b2, c = Math.sqrt(c2);
+    liveEq.innerHTML = `<span class="pill-a">${fmtNum(a)}²</span><span>+</span><span class="pill-b">${fmtNum(b)}²</span><span>=</span><span class="pill-c">${fmtNum(c)}²</span>`;
+    liveSub.innerHTML = `<span class="txt-a">${fmtNum(a2)}</span> + <span class="txt-b">${fmtNum(b2)}</span> = <span class="txt-c">${fmtNum(c2)}</span> &nbsp;·&nbsp; Hipotenusa <strong>c = ${fmtNum(c)}</strong>`;
+  }
+  function updateGeoExplain(a, b) {
+    const d = geoState.demo, p = geoState.t, a2 = a * a, b2 = b * b, c2 = a2 + b2;
+    if (d === 0) {
+      if (p < 5) geoExplain.innerHTML = `<h4>Inicio (0%) · Cuadrado de lado (a + b)</h4><p>Cuatro triángulos rectángulos iguales dejan al centro el cuadrado <strong class="txt-c">c² = ${fmtNum(c2)}</strong>.</p>`;
+      else if (p < 50) geoExplain.innerHTML = `<h4>Fase 1 (0% → 50%) · Deslizamiento sin colisión</h4><p>El triángulo inferior derecho se desliza paralelo a su hipotenusa formando el primer rectángulo <strong>a × b</strong>.</p>`;
+      else if (p < 95) geoExplain.innerHTML = `<h4>Fase 2 (50% → 100%) · Segundo rectángulo a × b</h4><p>El triángulo superior derecho baja y el inferior izquierdo avanza formando el segundo rectángulo <strong>a × b</strong>.</p>`;
+      else geoExplain.innerHTML = `<h4>Conclusión (100%) · Espacio libre = a² + b²</h4><p>El mismo espacio libre que era <strong class="txt-c">c² = ${fmtNum(c2)}</strong> ahora forma <strong class="txt-a">a² = ${fmtNum(a2)}</strong> y <strong class="txt-b">b² = ${fmtNum(b2)}</strong>.</p>`;
+    } else if (d === 1) {
+      const M = a >= b ? 'a' : 'b', m = a >= b ? 'b' : 'a';
+      if (p < 25) geoExplain.innerHTML = `<h4>Fase 1 (0% → 25%) · Cortes desde el centro de ${M}²</h4><p>Desde el centro de <strong>${M}²</strong> trazamos dos rectas perpendiculares formando 4 piezas congruentes.</p>`;
+      else if (p < 95) geoExplain.innerHTML = `<h4>Fase 2 (25% → 100%) · Traslación pura de 5 piezas</h4><p>El cuadrado menor (<strong>${m}²</strong>) y las 4 piezas de <strong>${M}²</strong> se trasladan sin rotar hacia <strong class="txt-c">c²</strong>.</p>`;
+      else geoExplain.innerHTML = `<h4>Conclusión (100%) · ¡Encaje exacto en c²!</h4><p>Las 5 piezas cubren <strong class="txt-c">c²</strong>: <strong class="txt-a">${fmtNum(a2)}</strong> + <strong class="txt-b">${fmtNum(b2)}</strong> = <strong class="txt-c">${fmtNum(c2)}</strong>.</p>`;
+    } else if (d === 2) {
+      if (p < 35) geoExplain.innerHTML = `<h4>Fase 1 (0% → 35%) · Cizallamiento paralelo</h4><p><strong class="txt-a">a²</strong> y <strong class="txt-b">b²</strong> se cizallan conservando base y altura hasta alinearse con la recta vertical <strong>x = p</strong>.</p>`;
+      else if (p < 70) geoExplain.innerHTML = `<h4>Fase 2 (35% → 70%) · Cizallamiento vertical</h4><p>Ambos paralelogramos se transforman en dos rectángulos apoyados sobre <strong class="txt-c">c</strong>.</p>`;
+      else geoExplain.innerHTML = `<h4>Fase 3 (70% → 100%) · Descenso hacia c²</h4><p>Los dos rectángulos llenan exactamente <strong class="txt-c">c²</strong>: <strong class="txt-a">a²</strong> + <strong class="txt-b">b²</strong> = <strong class="txt-c">c²</strong>.</p>`;
+    } else if (d === 3) {
+      if (p < 55) geoExplain.innerHTML = `<h4>Fase 1 (0% → 55%) · Rotación rígida de 90°</h4><p>Una copia del triángulo gira <strong>90°</strong> formando un trapecio de bases <strong class="txt-a">a</strong> y <strong class="txt-b">b</strong>.</p>`;
+      else geoExplain.innerHTML = `<h4>Fase 2 (55% → 100%) · Triángulo central c² / 2</h4><p>Área del trapecio <strong>(a+b)²/2 = ${fmtNum(((a + b) * (a + b)) / 2)}</strong> = <strong>ab/2 + ab/2 + c²/2</strong> → <strong>a² + b² = c²</strong>.</p>`;
+    } else {
+      const u = getUnitGridState(a, b, p / 100);
+      geoExplain.innerHTML = `<h4>Conteo de cuadraditos 1×1 (Terna ${a}-${b}-${u.c})</h4><p>En <strong class="txt-c">c²</strong>: <strong class="txt-a">${u.movedA} rojos</strong> + <strong class="txt-b">${u.movedB} azules</strong> = <strong>${u.movedTotal} / ${u.c2}</strong>.</p>`;
+    }
+  }
+
+  function renderBhaskara(a, b, tNorm, col) {
+    const S = a + b, size = 340, sc = size / S, ox = (600 - size) / 2, oy = (450 - size) / 2 + 8;
+    const toSvg = (x, y) => [ox + x * sc, oy + y * sc];
+    const t1 = easeInOut(clamp01(tNorm / 0.5)), t2 = easeInOut(clamp01((tNorm - 0.5) / 0.5));
+    const TL = [[0, 0], [a, 0], [0, b]], BR = [[S - b * t1, a - a * t1], [S - b * t1, S - a * t1], [b - b * t1, S - a * t1]], TR = [[a, b * t2], [S, b * t2], [S, a + b * t2]], BL = [[a * t2, b], [a * t2, S], [b + a * t2, S]];
+    const opC2 = clamp01(1 - tNorm * 4.5), opAB = clamp01((tNorm - 0.78) / 0.22);
+    const cSq = [[a, 0], [S, a], [b, S], [0, b]].map(p => toSvg(p[0], p[1])), sqA = [[0, b], [a, b], [a, S], [0, S]].map(p => toSvg(p[0], p[1])), sqB = [[a, 0], [S, 0], [S, b], [a, b]].map(p => toSvg(p[0], p[1]));
+    let svg = `<rect x="${ox}" y="${oy}" width="${size}" height="${size}" rx="4" fill="none" stroke="${col.tx}" stroke-width="2.5" />`;
+    if (opC2 > 0.01) svg += `<g opacity="${opC2.toFixed(2)}"><polygon points="${ptsStr(cSq)}" fill="${col.cFill}" stroke="${col.c}" stroke-width="2.4" /><text x="${ox + size / 2}" y="${oy + size / 2 + 10}" text-anchor="middle" font-size="30" font-weight="900" fill="${col.c}">c²</text></g>`;
+    if (opAB > 0.01) svg += `<g opacity="${opAB.toFixed(2)}"><polygon points="${ptsStr(sqA)}" fill="${col.aFill}" stroke="${col.a}" stroke-width="2.4" /><text x="${ox + (a / 2) * sc}" y="${oy + (b + a / 2) * sc + 7}" text-anchor="middle" font-size="24" font-weight="900" fill="${col.a}">a²</text><polygon points="${ptsStr(sqB)}" fill="${col.bFill}" stroke="${col.b}" stroke-width="2.4" /><text x="${ox + (a + b / 2) * sc}" y="${oy + (b / 2) * sc + 7}" text-anchor="middle" font-size="24" font-weight="900" fill="${col.b}">b²</text></g>`;
+    [TL, TR, BR, BL].forEach(tri => { svg += `<polygon points="${ptsStr(tri.map(p => toSvg(p[0], p[1])))}" fill="${col.triFill}" stroke="${col.tri}" stroke-width="2.2" stroke-linejoin="round" />`; });
+    svg += `<text x="${ox + (a / 2) * sc}" y="${oy - 10}" text-anchor="middle" font-size="16" font-weight="900" fill="${col.a}">a = ${fmtNum(a)}</text><text x="${ox + (a + b / 2) * sc}" y="${oy - 10}" text-anchor="middle" font-size="16" font-weight="900" fill="${col.b}">b = ${fmtNum(b)}</text><text x="${ox - 12}" y="${oy + (b / 2) * sc + 5}" text-anchor="end" font-size="16" font-weight="900" fill="${col.b}">b</text><text x="${ox - 12}" y="${oy + (b + a / 2) * sc + 5}" text-anchor="end" font-size="16" font-weight="900" fill="${col.a}">a</text>`;
+    geoSvg.innerHTML = svg;
+  }
+
+  function renderPerigal(a, b, tNorm, col) {
+    const aIsMajor = a >= b, M = aIsMajor ? a : b, m = aIsMajor ? b : a, colM = aIsMajor ? col.a : col.b, colm = aIsMajor ? col.b : col.a, fillm = aIsMajor ? col.bFill : col.aFill, lblM = aIsMajor ? 'a' : 'b', lblm = aIsMajor ? 'b' : 'a';
+    const C = [0, 0], B = [M, 0], A = [0, -m], B2 = [M + m, -M], A2 = [m, -m - M], OM = [M / 2, M / 2];
+    const PL = [0, (M - m) / 2], PR = [M, (M + m) / 2], PT = [(M + m) / 2, 0], PB = [(M - m) / 2, M];
+    const pieces = [{ pts: [OM, PL, [0, 0], PT], tr: [B[0] - OM[0], B[1] - OM[1]] }, { pts: [OM, PT, [M, 0], PR], tr: [A[0] - OM[0], A[1] - OM[1]] }, { pts: [OM, PR, [M, M], PB], tr: [A2[0] - OM[0], A2[1] - OM[1]] }, { pts: [OM, PB, [0, M], PL], tr: [B2[0] - OM[0], B2[1] - OM[1]] }];
+    const smallSq = [[-m, -m], [0, -m], [0, 0], [-m, 0]], trSmall = [M / 2 + m, -M / 2];
+    const minX = -m - 0.35, maxX = M + m + 0.35, minY = -m - M - 0.35, maxY = M + 0.35, bw = maxX - minX, bh = maxY - minY, sc = Math.min(540 / bw, 395 / bh);
+    const ox = (600 - bw * sc) / 2 - minX * sc, oy = (450 - bh * sc) / 2 - minY * sc + 8, toSvg = (p) => [ox + p[0] * sc, oy + p[1] * sc];
+    const cutOp = easeInOut(clamp01(tNorm / 0.25)), phase2 = clamp01((tNorm - 0.25) / 0.75), tSmall = easeInOut(clamp01(phase2 / 0.42)), sqMOrg = toSvg([0, 0]), sqmOrg = toSvg([-m, -m]);
+    let svg = `<polygon points="${ptsStr([A, B, B2, A2].map(toSvg))}" fill="${col.cFill}" stroke="${col.c}" stroke-width="2.4" stroke-dasharray="6 4" /><rect x="${sqMOrg[0]}" y="${sqMOrg[1]}" width="${M * sc}" height="${M * sc}" fill="none" stroke="${colM}" stroke-width="1.6" stroke-dasharray="5 4" opacity="0.65" /><rect x="${sqmOrg[0]}" y="${sqmOrg[1]}" width="${m * sc}" height="${m * sc}" fill="none" stroke="${colm}" stroke-width="1.6" stroke-dasharray="5 4" opacity="0.65" /><polygon points="${ptsStr([C, B, A].map(toSvg))}" fill="${col.triFill}" stroke="${col.tri}" stroke-width="2.4" stroke-linejoin="round" />`;
+    const smMoved = smallSq.map(p => toSvg([p[0] + trSmall[0] * tSmall, p[1] + trSmall[1] * tSmall])), smCx = toSvg([-m / 2 + trSmall[0] * tSmall, -m / 2 + trSmall[1] * tSmall]);
+    svg += `<polygon points="${ptsStr(smMoved)}" fill="${fillm}" stroke="${colm}" stroke-width="2.2" stroke-linejoin="round" /><text x="${smCx[0]}" y="${smCx[1] + 5}" text-anchor="middle" font-size="16" font-weight="900" fill="${colm}">${lblm}²</text>`;
+    [0.22, 0.31, 0.40, 0.28].forEach((sh, i) => {
+      const pc = pieces[i], tP = easeInOut(clamp01((phase2 - (0.14 + i * 0.11)) / 0.42)), moved = pc.pts.map(p => toSvg([p[0] + pc.tr[0] * tP, p[1] + pc.tr[1] * tP]));
+      svg += `<polygon points="${ptsStr(moved)}" fill="${colM}" fill-opacity="${sh}" stroke="${colM}" stroke-width="${(1.2 + cutOp * 1.1).toFixed(2)}" stroke-linejoin="round" /><text x="${moved.reduce((s, p) => s + p[0], 0) / 4}" y="${moved.reduce((s, p) => s + p[1], 0) / 4 + 4}" text-anchor="middle" font-size="14" font-weight="900" fill="${colM}" opacity="${(0.35 + cutOp * 0.65).toFixed(2)}">${i + 1}</text>`;
+    });
+    const midCB = toSvg([M / 2, 0]), midCA = toSvg([0, -m / 2]);
+    svg += `<text x="${midCB[0]}" y="${midCB[1] - 6}" text-anchor="middle" font-size="15" font-weight="900" fill="${colM}">${lblM}</text><text x="${midCA[0] + 10}" y="${midCA[1] + 4}" text-anchor="start" font-size="15" font-weight="900" fill="${colm}">${lblm}</text>`;
+    geoSvg.innerHTML = svg;
+  }
+
+  function renderEuclides(a, b, tNorm, col) {
+    const c = Math.sqrt(a * a + b * b), p = (a * a) / c, q = (b * b) / c, h = (a * b) / c;
+    const A = [0, 0], B = [c, 0], C = [p, -h], Aa = [-h, -p], Ca = [p - h, -h - p], Bb = [c + h, -q], Cb = [p + h, -h - q], A1 = [0, -c], C1 = [p, -h - c], B1 = [c, -c];
+    const minX = -h - 0.35, maxX = c + h + 0.35, minY = -h - c - 0.35, maxY = c + 0.55, bw = maxX - minX, bh = maxY - minY, sc = Math.min(540 / bw, 390 / bh);
+    const ox = (600 - bw * sc) / 2 - minX * sc, oy = (450 - bh * sc) / 2 - minY * sc + 6, toSvg = (pt) => [ox + pt[0] * sc, oy + pt[1] * sc];
+    let polyA, polyB;
+    if (tNorm <= 0.35) { const u = easeInOut(tNorm / 0.35); polyA = [A, C, [lerp(Ca[0], C1[0], u), lerp(Ca[1], C1[1], u)], [lerp(Aa[0], A1[0], u), lerp(Aa[1], A1[1], u)]]; polyB = [C, B, [lerp(Bb[0], B1[0], u), lerp(Bb[1], B1[1], u)], [lerp(Cb[0], C1[0], u), lerp(Cb[1], C1[1], u)]]; }
+    else if (tNorm <= 0.70) { const dh = h * easeInOut((tNorm - 0.35) / 0.35); polyA = [[0, 0], [p, -h + dh], [p, -h - c + dh], [0, -c]]; polyB = [[p, -h + dh], [c, 0], [c, -c], [p, -h - c + dh]]; }
+    else { const dy = c * easeInOut((tNorm - 0.70) / 0.30); polyA = [[0, dy], [p, dy], [p, -c + dy], [0, -c + dy]]; polyB = [[p, dy], [c, dy], [c, -c + dy], [p, -c + dy]]; }
+    const rTop = toSvg([0, 0]), hTop = toSvg([p, -h - c]), hBot = toSvg([p, c]);
+    let svg = `<rect x="${rTop[0]}" y="${rTop[1]}" width="${c * sc}" height="${c * sc}" fill="${col.cFill}" stroke="${col.c}" stroke-width="2.4" /><line x1="${hTop[0]}" y1="${hTop[1]}" x2="${hBot[0]}" y2="${hBot[1]}" stroke="${col.c}" stroke-width="1.8" stroke-dasharray="5 4" opacity="0.7" /><polygon points="${ptsStr(polyA.map(toSvg))}" fill="${col.aFill}" stroke="${col.a}" stroke-width="2.4" stroke-linejoin="round" /><polygon points="${ptsStr(polyB.map(toSvg))}" fill="${col.bFill}" stroke="${col.b}" stroke-width="2.4" stroke-linejoin="round" /><polygon points="${ptsStr([A, B, C].map(toSvg))}" fill="${col.triFill}" stroke="${col.tri}" stroke-width="2.4" stroke-linejoin="round" />`;
+    const svgA = polyA.map(toSvg), svgB = polyB.map(toSvg);
+    svg += `<text x="${svgA.reduce((s, pt) => s + pt[0], 0) / 4}" y="${svgA.reduce((s, pt) => s + pt[1], 0) / 4 + 6}" text-anchor="middle" font-size="20" font-weight="900" fill="${col.a}">a²</text><text x="${svgB.reduce((s, pt) => s + pt[0], 0) / 4}" y="${svgB.reduce((s, pt) => s + pt[1], 0) / 4 + 6}" text-anchor="middle" font-size="20" font-weight="900" fill="${col.b}">b²</text><text x="${ox + (c / 2) * sc}" y="${oy + c * sc + 22}" text-anchor="middle" font-size="16" font-weight="900" fill="${col.c}">c = ${fmtNum(c)} · Área c² = ${fmtNum(a * a + b * b)}</text>`;
+    geoSvg.innerHTML = svg;
+  }
+
+  function renderGarfield(a, b, tNorm, col) {
+    const S = a + b, maxH = Math.max(a, b), sc = Math.min(440 / S, 275 / maxH), ox = (600 - S * sc) / 2, oy = 370, toSvg = (x, y) => [ox + x * sc, oy - y * sc];
+    const tRot = easeInOut(clamp01(tNorm / 0.55)), tTrap = easeInOut(clamp01((tNorm - 0.55) / 0.45));
+    const p00 = toSvg(0, 0), pa0 = toSvg(a, 0), p0b = toSvg(0, b), pS0 = toSvg(S, 0), pSa = toSvg(S, a), T1 = [p00, pa0, p0b], T3 = [p0b, pa0, pSa];
+    const theta = (Math.PI / 2) * tRot, cosT = Math.cos(theta), sinT = Math.sin(theta), tx = lerp(a + 0.35, S, tRot), rotPt = (x, y) => toSvg(x * cosT - y * sinT + tx, x * sinT + y * cosT), T2 = [rotPt(0, 0), rotPt(a, 0), rotPt(0, b)];
+    let svg = '';
+    if (tTrap > 0.02) svg += `<g opacity="${tTrap.toFixed(2)}"><polygon points="${ptsStr(T3)}" fill="${col.cFill}" stroke="${col.c}" stroke-width="2.5" stroke-linejoin="round" /><text x="${(T3[0][0] + T3[1][0] + T3[2][0]) / 3}" y="${(T3[0][1] + T3[1][1] + T3[2][1]) / 3 + 6}" text-anchor="middle" font-size="20" font-weight="900" fill="${col.c}">c² / 2</text></g>`;
+    svg += `<polygon points="${ptsStr(T1)}" fill="${col.triFill}" stroke="${col.tri}" stroke-width="2.4" stroke-linejoin="round" /><polygon points="${ptsStr(T2)}" fill="${col.triFill}" stroke="${col.tri}" stroke-width="2.4" stroke-linejoin="round" />`;
+    svg += `<text x="${(p00[0] + pa0[0]) / 2}" y="${oy + 24}" text-anchor="middle" font-size="16" font-weight="900" fill="${col.a}">a = ${fmtNum(a)}</text><text x="${p00[0] - 12}" y="${(p00[1] + p0b[1]) / 2 + 5}" text-anchor="end" font-size="16" font-weight="900" fill="${col.b}">b = ${fmtNum(b)}</text>`;
+    if (tRot > 0.75) svg += `<text x="${(pa0[0] + pS0[0]) / 2}" y="${oy + 24}" text-anchor="middle" font-size="16" font-weight="900" fill="${col.b}">b = ${fmtNum(b)}</text><text x="${pS0[0] + 12}" y="${(pS0[1] + pSa[1]) / 2 + 5}" text-anchor="start" font-size="16" font-weight="900" fill="${col.a}">a = ${fmtNum(a)}</text>`;
+    geoSvg.innerHTML = svg;
+  }
+
+  function renderUnitGrid(a, b, tNorm, col) {
+    const u = getUnitGridState(a, b, tNorm), { c, c2, movedA, movedB, movedTotal, localTs } = u;
+    const C = [0, 0], B = [b, 0], A = [0, -a], B2 = [b + a, -b], A2 = [a, -a - b];
+    const minX = -a - 0.4, maxX = b + a + 0.4, minY = -a - b - 0.4, maxY = b + 0.55, bw = maxX - minX, bh = maxY - minY, sc = Math.min(540 / bw, 360 / bh);
+    const ox = (600 - bw * sc) / 2 - minX * sc, oy = (415 - bh * sc) / 2 - minY * sc, toSvg = (pt) => [ox + pt[0] * sc, oy + pt[1] * sc];
+    const angleDeg = Math.atan2(a, b) * (180 / Math.PI), uX = [b / c, a / c], uY = [a / c, -b / c];
+    const destCells = [], srcCells = [];
+    for (let r = 0; r < c; r++) for (let k = 0; k < c; k++) destCells.push(toSvg([A[0] + (k + 0.5) * uX[0] + (r + 0.5) * uY[0], A[1] + (k + 0.5) * uX[1] + (r + 0.5) * uY[1]]));
+    for (let r = 0; r < a; r++) for (let k = 0; k < a; k++) srcCells.push({ pos: toSvg([-a + k + 0.5, -a + r + 0.5]), color: col.a });
+    for (let r = 0; r < b; r++) for (let k = 0; k < b; k++) srcCells.push({ pos: toSvg([k + 0.5, r + 0.5]), color: col.b });
+    let svg = `<polygon points="${ptsStr([A, B, B2, A2].map(toSvg))}" fill="${col.cFill}" stroke="${col.c}" stroke-width="2" />`;
+    const orgA = toSvg([-a, -a]), orgB = toSvg([0, 0]);
+    svg += `<rect x="${orgA[0]}" y="${orgA[1]}" width="${a * sc}" height="${a * sc}" fill="none" stroke="${col.a}" stroke-width="1.5" stroke-dasharray="3 3" opacity="0.6" /><rect x="${orgB[0]}" y="${orgB[1]}" width="${b * sc}" height="${b * sc}" fill="none" stroke="${col.b}" stroke-width="1.5" stroke-dasharray="3 3" opacity="0.6" /><polygon points="${ptsStr([C, B, A].map(toSvg))}" fill="${col.triFill}" stroke="${col.tri}" stroke-width="2.2" />`;
+    const cellSize = sc * 0.92, half = (-cellSize / 2).toFixed(2), szStr = cellSize.toFixed(2);
+    for (let i = 0; i < c2; i++) {
+      const lt = localTs[i], s = srcCells[i], d = destCells[i];
+      svg += `<rect x="${half}" y="${half}" width="${szStr}" height="${szStr}" rx="1.5" fill="${s.color}" fill-opacity="0.80" stroke="${col.card}" stroke-width="0.9" transform="translate(${lerp(s.pos[0], d[0], lt).toFixed(2)},${lerp(s.pos[1], d[1], lt).toFixed(2)}) rotate(${(angleDeg * lt).toFixed(2)})" />`;
+    }
+    geoSvg.innerHTML = svg;
+    unitCounter.style.display = 'block';
+    unitCounter.innerHTML = `<span class="txt-a">${movedA} rojos</span> + <span class="txt-b">${movedB} azules</span> = <span class="txt-c">${movedTotal} / ${c2}</span>`;
+  }
+
+  function renderGeo() {
+    const col = getThemeColors(), d = geoState.demo, tNorm = clamp01(geoState.t / 100), { a, b, snapped } = getActiveLegs();
+    stageBadge.textContent = DEMO_TITLES[d]; animPct.textContent = `${Math.round(geoState.t)}%`; animSlider.value = geoState.t; btnPlay.textContent = geoState.playing ? '⏸ Pausar' : '▶ Animar';
+    unitCounter.style.display = d === 4 ? 'block' : 'none'; unitNote.style.display = (d === 4 && snapped) ? 'block' : 'none';
+    if (d === 4 && snapped) unitNote.textContent = `ℹ️ (${fmtNum(geoState.a)}, ${fmtNum(geoState.b)}) no es terna entera; mostrando 3-4-5.`;
+    if (d === 0) renderBhaskara(a, b, tNorm, col); else if (d === 1) renderPerigal(a, b, tNorm, col); else if (d === 2) renderEuclides(a, b, tNorm, col); else if (d === 3) renderGarfield(a, b, tNorm, col); else renderUnitGrid(a, b, tNorm, col);
+    updateNumericBox(a, b); updateGeoExplain(a, b);
+  }
+  function stopAnim() { geoState.playing = false; geoState.lastTime = null; if (geoState.rafId !== null) { cancelAnimationFrame(geoState.rafId); geoState.rafId = null; } btnPlay.textContent = '▶ Animar'; }
+  function animateTo(targetPct) {
+    stopAnim(); const target = Math.max(0, Math.min(100, safeNum(targetPct, 100)));
+    if (Math.abs(target - geoState.t) < 0.05) { geoState.t = target; renderGeo(); return; }
+    geoState.playing = true; geoState.target = target; geoState.lastTime = null; btnPlay.textContent = '⏸ Pausar';
+    function frame(now) {
+      if (!geoState.playing) return; if (geoState.lastTime === null) geoState.lastTime = now;
+      const dt = Math.min((now - geoState.lastTime) / 1000, 0.05); geoState.lastTime = now;
+      const speed = geoState.demo === 4 ? 25 : 30, dir = geoState.target >= geoState.t ? 1 : -1, nextT = geoState.t + dir * speed * dt;
+      if ((dir > 0 && nextT >= geoState.target) || (dir < 0 && nextT <= geoState.target)) { geoState.t = geoState.target; stopAnim(); renderGeo(); if (geoState.t >= 99.5) playTone('snap'); return; }
+      geoState.t = nextT; renderGeo(); geoState.rafId = requestAnimationFrame(frame);
+    }
+    geoState.rafId = requestAnimationFrame(frame);
+  }
+
+  document.querySelectorAll('#demoPills .demo-pill').forEach(btn => btn.addEventListener('click', () => { stopAnim(); playTone('click'); geoState.demo = Number(btn.dataset.demo); geoState.t = 0; document.querySelectorAll('#demoPills .demo-pill').forEach(b => b.classList.toggle('active', b === btn)); renderGeo(); }));
+  animSlider.addEventListener('input', () => { stopAnim(); geoState.t = Number(animSlider.value); renderGeo(); });
+  btnPlay.addEventListener('click', () => { playTone('click'); if (geoState.playing) stopAnim(); else { if (geoState.t >= 99.5) geoState.t = 0; animateTo(100); } });
+  document.getElementById('btnResetDemo').addEventListener('click', () => { stopAnim(); playTone('click'); geoState.t = 0; renderGeo(); });
+  document.getElementById('btnNextStep').addEventListener('click', () => { playTone('click'); const next = DEMO_STOPS[geoState.demo].find(s => s > geoState.t + 1.5); animateTo(next !== undefined ? next : 100); });
+  document.getElementById('btnPrevStep').addEventListener('click', () => { playTone('click'); const prevs = DEMO_STOPS[geoState.demo].filter(s => s < geoState.t - 1.5); animateTo(prevs.length ? prevs[prevs.length - 1] : 0); });
+  const syncQuickTernas = () => document.querySelectorAll('#quickTernas .terna-btn').forEach(b => b.classList.toggle('active', Number(b.dataset.a) === geoState.a && Number(b.dataset.b) === geoState.b));
+  sliderA.addEventListener('input', () => { stopAnim(); geoState.a = Number(sliderA.value); valA.textContent = fmtNum(geoState.a); syncQuickTernas(); renderGeo(); });
+  sliderB.addEventListener('input', () => { stopAnim(); geoState.b = Number(sliderB.value); valB.textContent = fmtNum(geoState.b); syncQuickTernas(); renderGeo(); });
+  document.querySelectorAll('#quickTernas .terna-btn').forEach(btn => btn.addEventListener('click', () => { stopAnim(); playTone('click'); geoState.a = Number(btn.dataset.a); geoState.b = Number(btn.dataset.b); sliderA.value = Math.min(8, Math.max(2, geoState.a)); sliderB.value = Math.min(8, Math.max(2, geoState.b)); valA.textContent = fmtNum(geoState.a); valB.textContent = fmtNum(geoState.b); syncQuickTernas(); renderGeo(); }));
+
+  /* ==================== PESTAÑA 2: DEMOSTRACIÓN ALGEBRAICA ==================== */
+  const FRAC = (n, d) => `<span class="frac"><span class="num">${n}</span><span class="den">${d}</span></span>`;
+  const ALG_RETOS = {
+    square: {
+      title: '🖼️ Cuadrado de lado (a + b)',
+      steps: [
+        { id: 1, title: 'Paso 1 · Plantea la igualdad de áreas', inst: 'Arrastra (o toca) cada expresión hacia su hueco:', hint: 'Área total = (a + b)². Adentro están c² y 4 triángulos ab/2.', guide: '<h4>¿Por qué son iguales?</h4><p>El cuadrado grande mide <strong>(a + b)</strong> → área <strong>(a + b)²</strong>.</p>', slots: [{ key: 'total', label: 'Área total', accept: 'total' }, { key: 'center', label: 'Cuadrado central', accept: 'center' }, { key: 'tris', label: '4 triángulos', accept: 'tris' }], eqTemplate: (s) => `${s.total} <span>=</span> ${s.center} <span>+</span> ${s.tris}`, chips: [{ id: 'total', html: `(a + b)²` }, { id: 'center', html: `<span class="txt-c">c²</span>` }, { id: 'tris', html: `4 · ${FRAC('ab', '2')}` }, { id: 'd1', html: `a² + b²`, err: 'El lado mide (a + b), así que el área total es (a + b)².' }, { id: 'd2', html: `4 · ab`, err: 'El área del triángulo se divide entre 2.' }] },
+        { id: 2, title: 'Paso 2 · Desarrolla el binomio y simplifica', inst: 'Expande (a + b)² y simplifica 4 · (ab / 2):', hint: '(a + b)² = a² + 2ab + b² y 4 · (ab/2) = 2ab.', guide: '<h4>Binomio al cuadrado</h4><p><strong>(a + b)² = a² + 2ab + b²</strong>.</p>', refHtml: `(a + b)² = <span class="txt-c">c²</span> + 4 · ${FRAC('ab', '2')}`, slots: [{ key: 'exp', label: 'Expansión', accept: 'exp' }, { key: 'simp', label: '4 · (ab/2)', accept: 'simp' }], eqTemplate: (s) => `${s.exp} <span>=</span> <span class="txt-c">c²</span> <span>+</span> ${s.simp}`, chips: [{ id: 'exp', html: `a² + 2ab + b²` }, { id: 'simp', html: `2ab` }, { id: 'd3', html: `a² + b²`, err: 'Falta el término central + 2ab.' }, { id: 'd4', html: `4ab`, err: 'Falta dividir entre 2.' }] },
+        { id: 3, title: 'Paso 3 · Cancela términos semejantes', inst: 'Arrastra o toca ambos 2ab para cancelarlos:', hint: 'Toca ambos bloques amarillos "2ab".', guide: '<h4>Equilibrio</h4><p>Restamos <strong>2ab</strong> en ambos lados.</p>', type: 'cancel', eqCancelHtml: (done, picked) => `<span class="txt-a">a²</span> <span>+</span> <span class="cancel-term ${done ? 'canceled' : (picked === 'L' ? 'picked' : '')}" data-cancel="L">2ab</span> <span>+</span> <span class="txt-b">b²</span> <span>=</span> <span class="txt-c">c²</span> <span>+</span> <span class="cancel-term ${done ? 'canceled' : (picked === 'R' ? 'picked' : '')}" data-cancel="R">2ab</span>` },
+        { id: 4, title: 'Paso 4 · Conclusión: Teorema de Pitágoras', inst: 'Forma la conclusión final:', hint: 'a² + b² = c².', guide: '<h4>¡Listo!</h4><p>Queda <strong class="txt-a">a²</strong> + <strong class="txt-b">b²</strong> = <strong class="txt-c">c²</strong>.</p>', slots: [{ key: 'ca', label: 'Cateto²', accept: 'a2|b2' }, { key: 'cb', label: 'Cateto²', accept: 'a2|b2' }, { key: 'cc', label: 'Hipotenusa²', accept: 'c2' }], eqTemplate: (s) => `${s.ca} <span>+</span> ${s.cb} <span>=</span> ${s.cc}`, chips: [{ id: 'a2', html: `a²`, cls: 'col-a' }, { id: 'b2', html: `b²`, cls: 'col-b' }, { id: 'c2', html: `c²`, cls: 'col-c' }] }
+      ]
+    },
+    garfield: {
+      title: '🖼️ Trapecio de Garfield',
+      steps: [
+        { id: 1, title: 'Paso 1 · Área del trapecio = 3 triángulos', inst: 'Arrastra cada expresión a su hueco:', hint: '(a+b)²/2 = 2·(ab/2) + c²/2.', guide: '<h4>Trapecio de Garfield</h4><p>Bases <strong>a, b</strong> y altura <strong>(a + b)</strong>.</p>', slots: [{ key: 'trap', label: 'Trapecio', accept: 'trap' }, { key: 't1', label: '2 triángulos', accept: 't1' }, { key: 'tc', label: 'Central', accept: 'tc' }], eqTemplate: (s) => `${s.trap} <span>=</span> ${s.t1} <span>+</span> ${s.tc}`, chips: [{ id: 'trap', html: FRAC('(a + b)²', '2') }, { id: 't1', html: `2 · ${FRAC('ab', '2')}` }, { id: 'tc', html: `<span class="txt-c">${FRAC('c²', '2')}</span>` }, { id: 'gd1', html: `(a + b)²`, err: 'El área del trapecio se divide entre 2.' }] },
+        { id: 2, title: 'Paso 2 · Multiplica por 2 y expande', inst: 'Elimina denominadores y expande:', hint: 'a² + 2ab + b² = 2ab + c².', guide: '<h4>Por 2</h4><p>Se eliminan todos los denominadores 2.</p>', refHtml: `${FRAC('(a + b)²', '2')} = 2·${FRAC('ab', '2')} + ${FRAC('c²', '2')} (×2)`, slots: [{ key: 'gexp', label: 'Expansión', accept: 'gexp' }, { key: 'g2ab', label: '2·ab', accept: 'g2ab' }], eqTemplate: (s) => `${s.gexp} <span>=</span> ${s.g2ab} <span>+</span> <span class="txt-c">c²</span>`, chips: [{ id: 'gexp', html: `a² + 2ab + b²` }, { id: 'g2ab', html: `2ab` }, { id: 'gd3', html: `a² + b²`, err: 'Falta + 2ab.' }] },
+        { id: 3, title: 'Paso 3 · Cancela 2ab', inst: 'Toca o arrastra ambos 2ab:', hint: 'Toca los dos 2ab.', guide: '<h4>Cancelación</h4><p>Restamos <strong>2ab</strong> en ambos lados.</p>', type: 'cancel', eqCancelHtml: (done, picked) => `<span class="txt-a">a²</span> <span>+</span> <span class="cancel-term ${done ? 'canceled' : (picked === 'L' ? 'picked' : '')}" data-cancel="L">2ab</span> <span>+</span> <span class="txt-b">b²</span> <span>=</span> <span class="cancel-term ${done ? 'canceled' : (picked === 'R' ? 'picked' : '')}" data-cancel="R">2ab</span> <span>+</span> <span class="txt-c">c²</span>` },
+        { id: 4, title: 'Paso 4 · Conclusión', inst: 'Escribe la fórmula final:', hint: 'a² + b² = c².', guide: '<h4>¡Listo!</h4><p><strong class="txt-a">a²</strong> + <strong class="txt-b">b²</strong> = <strong class="txt-c">c²</strong>.</p>', slots: [{ key: 'ca', label: 'Cateto²', accept: 'a2|b2' }, { key: 'cb', label: 'Cateto²', accept: 'a2|b2' }, { key: 'cc', label: 'Hipotenusa²', accept: 'c2' }], eqTemplate: (s) => `${s.ca} <span>+</span> ${s.cb} <span>=</span> ${s.cc}`, chips: [{ id: 'a2', html: `a²`, cls: 'col-a' }, { id: 'b2', html: `b²`, cls: 'col-b' }, { id: 'c2', html: `c²`, cls: 'col-c' }] }
+      ]
+    }
+  };
+  const algState = { reto: 'square', stepIdx: 0, filled: {}, selectedChip: null, pickedCancel: null, canceled: false, fb: { msg: '', type: '' } };
+  const algSvg = document.getElementById('algSvg'), algSvgTitle = document.getElementById('algSvgTitle'), algGuideBox = document.getElementById('algGuideBox'), algStepDots = document.getElementById('algStepDots'), algWorkspace = document.getElementById('algWorkspace');
+
+  function renderAlgSvg() {
+    const col = getThemeColors(), reto = ALG_RETOS[algState.reto]; algSvgTitle.textContent = reto.title;
+    algGuideBox.innerHTML = reto.steps[Math.min(algState.stepIdx, reto.steps.length - 1)].guide;
+    if (algState.reto === 'square') {
+      const ox = 55, oy = 55, S = 310, a = 124, b = 186;
+      let svg = `<rect x="${ox}" y="${oy}" width="${S}" height="${S}" rx="4" fill="none" stroke="${col.tx}" stroke-width="2.6" /><polygon points="${ptsStr([[ox+a,oy],[ox+S,oy+a],[ox+b,oy+S],[ox,oy+b]])}" fill="${col.cFill}" stroke="${col.c}" stroke-width="2.5" />`;
+      [[[ox,oy],[ox+a,oy],[ox,oy+b]],[[ox+a,oy],[ox+S,oy],[ox+S,oy+a]],[[ox+S,oy+a],[ox+S,oy+S],[ox+b,oy+S]],[[ox,oy+b],[ox,oy+S],[ox+b,oy+S]]].forEach(tr => svg += `<polygon points="${ptsStr(tr)}" fill="${col.triFill}" stroke="${col.tri}" stroke-width="2" />`);
+      svg += `<text x="${ox+S/2}" y="${oy+S/2+10}" text-anchor="middle" font-size="30" font-weight="900" fill="${col.c}">c²</text><text x="${ox+a/2}" y="${oy-12}" text-anchor="middle" font-size="16" font-weight="900" fill="${col.a}">a</text><text x="${ox+a+b/2}" y="${oy-12}" text-anchor="middle" font-size="16" font-weight="900" fill="${col.b}">b</text>`;
+      algSvg.innerHTML = svg;
+    } else {
+      const ox = 52, oy = 345, a = 126, b = 190, p00 = [ox, oy], pa0 = [ox + a, oy], pS0 = [ox + a + b, oy], p0b = [ox, oy - b], pSa = [ox + a + b, oy - a];
+      algSvg.innerHTML = `<polygon points="${ptsStr([p0b, pa0, pSa])}" fill="${col.cFill}" stroke="${col.c}" stroke-width="2.5" /><polygon points="${ptsStr([p00, pa0, p0b])}" fill="${col.triFill}" stroke="${col.tri}" stroke-width="2.2" /><polygon points="${ptsStr([pa0, pS0, pSa])}" fill="${col.triFill}" stroke="${col.tri}" stroke-width="2.2" /><text x="${ox+a+22}" y="${oy-b/2-6}" text-anchor="middle" font-size="22" font-weight="900" fill="${col.c}">c²/2</text>`;
+    }
+  }
+  function resetAlg(newReto) { if (newReto) algState.reto = newReto; algState.stepIdx = 0; algState.filled = {}; algState.selectedChip = null; algState.pickedCancel = null; algState.canceled = false; algState.fb = { msg: '', type: '' }; renderAlg(); }
+  function tryPlaceAlgChip(chipId, slotKey) {
+    const step = ALG_RETOS[algState.reto].steps[algState.stepIdx]; if (!step || !step.slots || algState.filled[slotKey]) return;
+    const slot = step.slots.find(s => s.key === slotKey), chip = step.chips.find(c => c.id === chipId); if (!slot || !chip || Object.values(algState.filled).includes(chipId)) return;
+    if (slot.accept.split('|').includes(chipId)) {
+      algState.filled[slotKey] = chipId; algState.selectedChip = null; algState.fb = { msg: '', type: '' }; playTone('snap');
+      if (step.slots.every(s => Boolean(algState.filled[s.key]))) { algState.stepIdx++; algState.filled = {}; if (algState.stepIdx >= ALG_RETOS[algState.reto].steps.length) { playTone('win'); launchConfetti(85); } }
+      renderAlg();
+    } else { playTone('error'); algState.selectedChip = null; algState.fb = { msg: chip.err ? `❌ ${chip.err}` : '❌ Intenta de nuevo.', type: 'err' }; renderAlg(); }
+  }
+  function completeCancelStep() {
+    if (algState.canceled) return; algState.canceled = true; algState.pickedCancel = null; playTone('snap');
+    algState.fb = { msg: '✅ ¡Cancelado 2ab en ambos lados!', type: 'ok' }; renderAlg();
+    setTimeout(() => { if (algState.canceled) { algState.stepIdx++; algState.canceled = false; algState.fb = { msg: '', type: '' }; renderAlg(); } }, 750);
+  }
+  function renderAlg() {
+    renderAlgSvg(); const reto = ALG_RETOS[algState.reto], isFinished = algState.stepIdx >= reto.steps.length;
+    algStepDots.innerHTML = reto.steps.map((s, i) => `<span class="step-dot ${i < algState.stepIdx ? 'done' : (i === algState.stepIdx ? 'current' : '')}">${i < algState.stepIdx ? '✓' : s.id}</span>`).join('');
+    let html = '';
+    reto.steps.forEach((step, idx) => {
+      if (idx > algState.stepIdx) return;
+      const isDone = idx < algState.stepIdx, isCurrent = idx === algState.stepIdx;
+      html += `<div class="alg-step-card ${isCurrent ? 'active' : ''} ${isDone ? 'completed' : ''}"><div class="alg-step-head"><span class="alg-step-title">${isDone ? '✅' : '👉'} ${step.title}</span></div>`;
+      if (isDone) html += step.type === 'cancel' ? `<div class="eq-ref">${step.eqCancelHtml(true, null)}</div>` : `<div class="eq-ref">✓ Paso completado</div>`;
+      else {
+        html += `<p class="alg-inst">${step.inst}</p>`; if (step.refHtml) html += `<div class="eq-ref">${step.refHtml}</div>`;
+        if (step.type === 'cancel') html += `<div class="eq-line">${step.eqCancelHtml(algState.canceled, algState.pickedCancel)}</div>`;
+        else {
+          const slotMap = {}; step.slots.forEach(sl => { const fid = algState.filled[sl.key]; const ch = fid ? step.chips.find(c => c.id === fid) : null; slotMap[sl.key] = fid ? `<span class="drop-slot filled" data-slot="${sl.key}">${ch.html}</span>` : `<span class="drop-slot" data-slot="${sl.key}">${sl.label}</span>`; });
+          html += `<div class="eq-line">${step.eqTemplate(slotMap)}</div><div class="chip-tray">${step.chips.map(ch => `<button type="button" class="alg-chip ${ch.cls || ''} ${Object.values(algState.filled).includes(ch.id) ? 'used' : ''} ${algState.selectedChip === ch.id ? 'selected' : ''}" data-chip="${ch.id}">${ch.html}</button>`).join('')}</div>`;
+        }
+        if (algState.fb.msg) html += `<div class="feedback show ${algState.fb.type}">${algState.fb.msg}</div>`;
+      }
+      html += `</div>`;
+    });
+    if (isFinished) html += `<div class="victory-box"><h3>🎉 ¡Demostración completada!</h3><div class="victory-formula"><span class="txt-a">a²</span> + <span class="txt-b">b²</span> = <span class="txt-c">c²</span></div><button type="button" class="btn primary" id="btnAlgAgain">↺ Repetir</button></div>`;
+    algWorkspace.innerHTML = html;
+    algWorkspace.querySelectorAll('.alg-chip:not(.used)').forEach(c => c.onclick = () => { playTone('click'); algState.selectedChip = algState.selectedChip === c.dataset.chip ? null : c.dataset.chip; renderAlg(); });
+    algWorkspace.querySelectorAll('.drop-slot:not(.filled)').forEach(s => s.onclick = () => { if (algState.selectedChip) tryPlaceAlgChip(algState.selectedChip, s.dataset.slot); });
+    algWorkspace.querySelectorAll('.cancel-term:not(.canceled)').forEach(t => t.onclick = () => { playTone('click'); if (algState.pickedCancel && algState.pickedCancel !== t.dataset.cancel) completeCancelStep(); else { algState.pickedCancel = t.dataset.cancel; renderAlg(); } });
+    const ag = document.getElementById('btnAlgAgain'); if (ag) ag.onclick = () => { playTone('click'); resetAlg(); };
+  }
+  document.querySelectorAll('[data-reto]').forEach(b => b.addEventListener('click', () => { playTone('click'); document.querySelectorAll('[data-reto]').forEach(x => x.classList.toggle('active', x === b)); resetAlg(b.dataset.reto); }));
+  document.getElementById('btnResetAlg').addEventListener('click', () => { playTone('click'); resetAlg(); });
+  document.getElementById('btnAlgHint').addEventListener('click', () => { playTone('click'); const s = ALG_RETOS[algState.reto].steps[algState.stepIdx]; if (s) { algState.fb = { msg: '💡 ' + s.hint, type: 'info' }; renderAlg(); } });
+
+  /* ==================== PROBLEMAS Y ESCENAS SVG (PESTAÑAS 3 Y 4) ==================== */
+  function enrichProblem(p) {
+    let a = p.a, b = p.b, c = p.c;
+    if (p.ask === 'c') c = Math.hypot(a, b); else if (p.ask === 'a') a = Math.sqrt(c * c - b * b); else if (p.ask === 'b') b = Math.sqrt(c * c - a * a);
+    const ans = p.ask === 'c' ? c : (p.ask === 'a' ? a : b);
+    return { ...p, a, b, c, ans, exact: Math.abs(ans - Math.round(ans * 100) / 100) < 1e-6 };
+  }
+  function renderProblemScene(svgEl, prob, revealAnswer = false) {
+    const col = getThemeColors();
+    const dark = col.dark;
+    const skyTop = dark ? '#0f172a' : '#dbeafe';
+    const skyBot = dark ? '#1e293b' : '#f0f9ff';
+    const grass = dark ? '#14532d' : '#86efac';
+    const grassTop = dark ? '#166534' : '#4ade80';
+    const ground = dark ? '#334155' : '#e2e8f0';
+    const wood = dark ? '#92400e' : '#b45309';
+    const woodLt = dark ? '#b45309' : '#d97706';
+    const water = dark ? '#1e3a8a' : '#38bdf8';
+    const waterDeep = dark ? '#172554' : '#0284c7';
+    const uid = (svgEl.id || 'sc') + '_' + prob.id;
+
+    const aText = prob.ask === 'a' ? (revealAnswer ? `a = ${fmtNum(prob.ans)} ${prob.unit}` : 'a = ?') : `a = ${fmtNum(prob.a)} ${prob.unit}`;
+    const bText = prob.ask === 'b' ? (revealAnswer ? `b = ${fmtNum(prob.ans)} ${prob.unit}` : 'b = ?') : `b = ${fmtNum(prob.b)} ${prob.unit}`;
+    const cText = prob.ask === 'c' ? (revealAnswer ? `c = ${fmtNum(prob.ans)} ${prob.unit}` : 'c = ?') : `c = ${fmtNum(prob.c)} ${prob.unit}`;
+
+    function clampX(x, halfW) { return Math.max(halfW + 6, Math.min(454 - halfW, x)); }
+    function clampY(y) { return Math.max(18, Math.min(264, y)); }
+
+    function pill(x, y, txt, fg, isAsk) {
+      const tw = Math.max(70, txt.length * 7.8 + 18);
+      const cx = clampX(x, tw / 2);
+      const cy = clampY(y);
+      const stroke = isAsk ? col.warn : fg;
+      const sw = isAsk ? 2.6 : 2;
+      const bg = isAsk ? (dark ? '#451a03' : '#fffbeb') : col.card;
+      return `<g transform="translate(${cx.toFixed(1)},${cy.toFixed(1)})">
+        <rect x="${(-tw / 2).toFixed(1)}" y="-14" width="${tw.toFixed(1)}" height="26" rx="9" fill="${bg}" stroke="${stroke}" stroke-width="${sw}" />
+        <text x="0" y="4" text-anchor="middle" font-size="13" font-weight="900" fill="${isAsk ? col.warn : fg}">${txt}</text>
+      </g>`;
+    }
+
+    function clouds() {
+      const cFill = dark ? 'rgba(255,255,255,0.08)' : 'rgba(255,255,255,0.85)';
+      return `<g fill="${cFill}">
+        <ellipse cx="88" cy="46" rx="26" ry="11" /><ellipse cx="106" cy="41" rx="20" ry="12" /><ellipse cx="72" cy="49" rx="16" ry="9" />
+        <ellipse cx="350" cy="42" rx="28" ry="11" /><ellipse cx="372" cy="37" rx="20" ry="12" /><ellipse cx="332" cy="46" rx="18" ry="8" />
+      </g>`;
+    }
+
+    function sun(sx, sy) {
+      return `<g><circle cx="${sx}" cy="${sy}" r="22" fill="#fde047" opacity="0.28" /><circle cx="${sx}" cy="${sy}" r="14" fill="#facc15" /></g>`;
+    }
+
+    function drawOverlayTri(P0, PA, PB, posA, posB, posC) {
+      const uxA = PA[0] - P0[0], uyA = PA[1] - P0[1], lenA = Math.hypot(uxA, uyA) || 1;
+      const uxB = PB[0] - P0[0], uyB = PB[1] - P0[1], lenB = Math.hypot(uxB, uyB) || 1;
+      const sz = 14;
+      const qA = [P0[0] + (uxA / lenA) * sz, P0[1] + (uyA / lenA) * sz];
+      const qB = [P0[0] + (uxB / lenB) * sz, P0[1] + (uyB / lenB) * sz];
+      const qM = [qA[0] + (uxB / lenB) * sz, qA[1] + (uyB / lenB) * sz];
+
+      return `
+        <polygon points="${ptsStr([P0, PA, PB])}" fill="${col.triFill}" fill-opacity="0.24" />
+        <polyline points="${ptsStr([qA, qM, qB])}" fill="none" stroke="${col.tx}" stroke-width="2" />
+        <line x1="${P0[0]}" y1="${P0[1]}" x2="${PA[0]}" y2="${PA[1]}" stroke="${col.a}" stroke-width="3.6" stroke-linecap="round" />
+        <line x1="${P0[0]}" y1="${P0[1]}" x2="${PB[0]}" y2="${PB[1]}" stroke="${col.b}" stroke-width="3.6" stroke-linecap="round" />
+        <line x1="${PA[0]}" y1="${PA[1]}" x2="${PB[0]}" y2="${PB[1]}" stroke="${col.c}" stroke-width="3.8" stroke-linecap="round" stroke-dasharray="7 4" />
+        <circle cx="${P0[0]}" cy="${P0[1]}" r="3.5" fill="${col.tx}" />
+        <circle cx="${PA[0]}" cy="${PA[1]}" r="3.5" fill="${col.a}" />
+        <circle cx="${PB[0]}" cy="${PB[1]}" r="3.5" fill="${col.b}" />
+        ${pill(posA[0], posA[1], aText, col.a, prob.ask === 'a' && !revealAnswer)}
+        ${pill(posB[0], posB[1], bText, col.b, prob.ask === 'b' && !revealAnswer)}
+        ${pill(posC[0], posC[1], cText, col.c, prob.ask === 'c' && !revealAnswer)}
+      `;
+    }
+
+    let bg = `<defs><linearGradient id="sky_${uid}" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="${skyTop}"/><stop offset="100%" stop-color="${skyBot}"/></linearGradient></defs><rect width="460" height="280" fill="url(#sky_${uid})" />`;
+    let art = '', tri = '';
+    const sc = prob.scene || 'ladder';
+
+    if (sc === 'ladder') {
+      const wx = 138, gy = 232, ty = 74, bx = 316;
+      art += clouds() + sun(395, 42);
+      art += `<rect x="0" y="${gy}" width="460" height="48" fill="${grass}" /><rect x="0" y="${gy}" width="460" height="6" fill="${grassTop}" />`;
+      art += `<rect x="34" y="42" width="${wx - 34}" height="${gy - 42}" fill="${dark ? '#7c2d12' : '#ea580c'}" stroke="${dark ? '#431407' : '#9a3412'}" stroke-width="2" />`;
+      for (let ry = 58; ry < gy; ry += 18) {
+        art += `<line x1="34" y1="${ry}" x2="${wx}" y2="${ry}" stroke="rgba(255,255,255,0.25)" stroke-width="1.2" />`;
+        for (let rx = 44 + ((ry / 18) % 2) * 14; rx < wx - 8; rx += 28) {
+          art += `<line x1="${rx}" y1="${ry - 18}" x2="${rx}" y2="${ry}" stroke="rgba(255,255,255,0.22)" stroke-width="1.2" />`;
+        }
+      }
+      art += `<rect x="58" y="88" width="46" height="50" rx="4" fill="#bae6fd" stroke="#f8fafc" stroke-width="3.5" /><line x1="81" y1="88" x2="81" y2="138" stroke="#f8fafc" stroke-width="2.5" /><line x1="58" y1="113" x2="104" y2="113" stroke="#f8fafc" stroke-width="2.5" />`;
+      art += `<line x1="${wx + 3}" y1="${ty}" x2="${bx}" y2="${gy}" stroke="${wood}" stroke-width="6" stroke-linecap="round" /><line x1="${wx + 15}" y1="${ty - 5}" x2="${bx + 12}" y2="${gy - 5}" stroke="${woodLt}" stroke-width="5.5" stroke-linecap="round" />`;
+      for (let i = 1; i <= 7; i++) {
+        const f = i / 8, x1 = lerp(wx + 3, bx, f), y1 = lerp(ty, gy, f);
+        art += `<line x1="${x1.toFixed(1)}" y1="${y1.toFixed(1)}" x2="${(x1 + 12).toFixed(1)}" y2="${(y1 - 5).toFixed(1)}" stroke="#fef3c7" stroke-width="3.2" stroke-linecap="round" />`;
+      }
+      tri = drawOverlayTri([wx, gy], [wx, ty], [bx, gy], [82, 166], [227, 256], [285, 132]);
+    } else if (sc === 'ramp') {
+      const gx = 92, rx = 342, gy = 228, ty = 122;
+      art += clouds();
+      art += `<rect x="0" y="${gy}" width="460" height="52" fill="${ground}" /><line x1="0" y1="${gy}" x2="460" y2="${gy}" stroke="${col.mut}" stroke-width="2" />`;
+      art += `<rect x="${rx}" y="${ty}" width="92" height="${gy - ty}" fill="${dark ? '#475569' : '#cbd5e1'}" stroke="${col.mut}" stroke-width="2" />`;
+      art += `<polygon points="${gx},${gy} ${rx},${ty} ${rx},${gy}" fill="${dark ? '#334155' : '#e2e8f0'}" />`;
+      art += `<line x1="${gx + 16}" y1="${gy - 34}" x2="${rx}" y2="${ty - 32}" stroke="#64748b" stroke-width="3.5" stroke-linecap="round" /><line x1="${rx}" y1="${ty - 32}" x2="${rx + 84}" y2="${ty - 32}" stroke="#64748b" stroke-width="3.5" stroke-linecap="round" />`;
+      [0.2, 0.5, 0.8, 1].forEach(f => {
+        const px = lerp(gx + 16, rx, f), py = lerp(gy, ty, f);
+        art += `<line x1="${px.toFixed(1)}" y1="${py.toFixed(1)}" x2="${px.toFixed(1)}" y2="${(py - 32).toFixed(1)}" stroke="#94a3b8" stroke-width="2.5" />`;
+      });
+      art += `<rect x="372" y="144" width="32" height="32" rx="6" fill="#2563eb" /><circle cx="388" cy="153" r="3" fill="#fff" /><path d="M388 157 v7 h6 l2 6 M384 163 a6 6 0 1 0 6 6" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" />`;
+      tri = drawOverlayTri([rx, gy], [rx, ty], [gx, gy], [392, 198], [217, 255], [176, 134]);
+    } else if (sc === 'tv') {
+      const x1 = 112, y1 = 44, x2 = 348, y2 = 196;
+      art += `<rect x="0" y="220" width="460" height="60" fill="${dark ? '#1e293b' : '#e2e8f0'}" /><rect x="70" y="224" width="320" height="38" rx="6" fill="${wood}" opacity="0.78" />`;
+      art += `<rect x="210" y="204" width="40" height="20" fill="#475569" /><rect x="176" y="219" width="108" height="8" rx="4" fill="#334155" />`;
+      art += `<rect x="${x1 - 10}" y="${y1 - 10}" width="${x2 - x1 + 20}" height="${y2 - y1 + 20}" rx="12" fill="#0f172a" stroke="#475569" stroke-width="3" />`;
+      art += `<rect x="${x1}" y="${y1}" width="${x2 - x1}" height="${y2 - y1}" rx="4" fill="${dark ? '#1e3a8a' : '#0ea5e9'}" /><polygon points="${x1},${y1} ${x1 + 90},${y1} ${x1 + 30},${y2} ${x1},${y2}" fill="#ffffff" opacity="0.16" />`;
+      tri = drawOverlayTri([x1, y2], [x1, y1], [x2, y2], [58, 120], [230, 244], [244, 108]);
+    } else if (sc === 'kite') {
+      const px = 104, py = 228, kx = 344, ky = 68;
+      art += clouds() + sun(72, 46);
+      art += `<rect x="0" y="236" width="460" height="44" fill="${grass}" /><rect x="0" y="236" width="460" height="6" fill="${grassTop}" />`;
+      art += `<circle cx="${px - 10}" cy="${py - 28}" r="7" fill="${col.tx}" /><line x1="${px - 10}" y1="${py - 21}" x2="${px - 10}" y2="${py - 4}" stroke="${col.tx}" stroke-width="3.5" stroke-linecap="round" /><line x1="${px - 10}" y1="${py - 15}" x2="${px}" y2="${py}" stroke="${col.tx}" stroke-width="2.8" /><line x1="${px - 10}" y1="${py - 4}" x2="${px - 16}" y2="${py + 12}" stroke="${col.tx}" stroke-width="3" /><line x1="${px - 10}" y1="${py - 4}" x2="${px - 4}" y2="${py + 12}" stroke="${col.tx}" stroke-width="3" />`;
+      art += `<path d="M${kx} ${ky + 18} Q${kx + 32} ${ky + 42} ${kx + 22} ${ky + 74} T${kx + 46} ${ky + 106}" fill="none" stroke="#ec4899" stroke-width="2.4" />`;
+      art += `<polygon points="${kx},${ky - 20} ${kx + 18},${ky} ${kx},${ky + 22} ${kx - 18},${ky}" fill="#f43f5e" stroke="#fff" stroke-width="1.8" /><polygon points="${kx},${ky - 20} ${kx + 18},${ky} ${kx},${ky}" fill="#facc15" /><polygon points="${kx},${ky} ${kx - 18},${ky} ${kx},${ky + 22}" fill="#38bdf8" /><circle cx="${kx + 24}" cy="${ky + 52}" r="4" fill="#facc15" /><circle cx="${kx + 32}" cy="${ky + 84}" r="4" fill="#38bdf8" />`;
+      tri = drawOverlayTri([kx, py], [kx, ky], [px, py], [402, 148], [224, 256], [198, 128]);
+    } else if (sc === 'pole_cable') {
+      const px = 148, gy = 232, ty = 52, ax = 342;
+      art += clouds() + sun(395, 44);
+      art += `<rect x="0" y="${gy}" width="460" height="48" fill="${grass}" /><rect x="0" y="${gy}" width="460" height="6" fill="${grassTop}" />`;
+      art += `<polygon points="${px - 12},${gy} ${px + 12},${gy} ${px + 4},${ty} ${px - 4},${ty}" fill="none" stroke="#64748b" stroke-width="2.6" />`;
+      for (let yy = ty + 24; yy < gy; yy += 24) {
+        art += `<line x1="${px - 9}" y1="${yy}" x2="${px + 9}" y2="${yy - 16}" stroke="#94a3b8" stroke-width="1.6" /><line x1="${px + 9}" y1="${yy}" x2="${px - 9}" y2="${yy - 16}" stroke="#94a3b8" stroke-width="1.6" />`;
+      }
+      art += `<circle cx="${px}" cy="${ty - 6}" r="5" fill="#ef4444" /><path d="M${px - 16} ${ty - 6} a16 16 0 0 1 32 0" fill="none" stroke="#ef4444" stroke-width="2" opacity="0.6" /><polygon points="${ax - 8},${gy} ${ax + 8},${gy} ${ax},${gy - 10}" fill="#475569" />`;
+      tri = drawOverlayTri([px, gy], [px, ty], [ax, gy], [78, 144], [245, 256], [286, 126]);
+    } else if (sc === 'tree_shadow') {
+      const tx = 136, gy = 228, ty = 64, sx = 344;
+      art += clouds() + sun(66, 44);
+      art += `<rect x="0" y="${gy}" width="460" height="52" fill="${grass}" /><rect x="0" y="${gy}" width="460" height="6" fill="${grassTop}" />`;
+      art += `<ellipse cx="${(tx + sx) / 2}" cy="${gy + 4}" rx="${(sx - tx) / 2}" ry="9" fill="#0f172a" opacity="0.24" /><rect x="${tx - 11}" y="${ty + 78}" width="22" height="${gy - (ty + 78)}" rx="4" fill="${wood}" />`;
+      art += `<circle cx="${tx}" cy="${ty + 34}" r="36" fill="#16a34a" /><circle cx="${tx - 24}" cy="${ty + 56}" r="28" fill="#15803d" /><circle cx="${tx + 24}" cy="${ty + 56}" r="28" fill="#22c55e" /><circle cx="${tx}" cy="${ty + 60}" r="26" fill="#16a34a" />`;
+      tri = drawOverlayTri([tx, gy], [tx, ty], [sx, gy], [64, 152], [240, 256], [278, 126]);
+    } else if (sc === 'field') {
+      const x1 = 104, y1 = 44, x2 = 356, y2 = 212;
+      const isPool = /piscina|alberca|nad/i.test(prob.title + ' ' + prob.text);
+      art += `<rect width="460" height="280" fill="${dark ? '#0f172a' : '#e2e8f0'}" /><rect x="${x1 - 12}" y="${y1 - 12}" width="${x2 - x1 + 24}" height="${y2 - y1 + 24}" rx="10" fill="${isPool ? '#cbd5e1' : '#15803d'}" /><rect x="${x1}" y="${y1}" width="${x2 - x1}" height="${y2 - y1}" fill="${isPool ? '#0ea5e9' : '#22c55e'}" stroke="#ffffff" stroke-width="2.5" />`;
+      if (isPool) {
+        for (let ly = y1 + 34; ly < y2; ly += 34) art += `<line x1="${x1}" y1="${ly}" x2="${x2}" y2="${ly}" stroke="#bae6fd" stroke-width="2" stroke-dasharray="8 6" />`;
+      } else {
+        art += `<line x1="${(x1 + x2) / 2}" y1="${y1}" x2="${(x1 + x2) / 2}" y2="${y2}" stroke="#ffffff" stroke-width="2" /><circle cx="${(x1 + x2) / 2}" cy="${(y1 + y2) / 2}" r="24" fill="none" stroke="#ffffff" stroke-width="2" />`;
+      }
+      tri = drawOverlayTri([x1, y2], [x1, y1], [x2, y2], [52, 128], [230, 246], [244, 114]);
+    } else if (sc === 'zipline') {
+      const lx = 110, rx = 356, ty = 72, gy = 226;
+      art += clouds() + sun(395, 42);
+      art += `<rect x="0" y="${gy}" width="460" height="54" fill="${grass}" /><rect x="0" y="${gy}" width="460" height="6" fill="${grassTop}" />`;
+      art += `<rect x="${lx - 26}" y="${ty}" width="26" height="${gy - ty}" fill="${wood}" stroke="${dark ? '#451a03' : '#78350f'}" stroke-width="2" /><rect x="${lx - 32}" y="${ty - 6}" width="38" height="10" rx="3" fill="${woodLt}" /><rect x="${rx}" y="${gy - 22}" width="18" height="22" fill="#475569" />`;
+      const mx = (lx + rx) / 2, my = (ty + gy) / 2;
+      art += `<circle cx="${mx}" cy="${my}" r="6" fill="#f59e0b" stroke="#fff" stroke-width="1.5" /><rect x="${mx - 12}" y="${my + 8}" width="24" height="18" rx="4" fill="#ef4444" stroke="#fff" stroke-width="1.5" /><line x1="${mx}" y1="${my + 6}" x2="${mx}" y2="${my + 8}" stroke="#fff" stroke-width="2" />`;
+      tri = drawOverlayTri([lx, gy], [lx, ty], [rx, gy], [56, 152], [233, 254], [272, 126]);
+    } else if (sc === 'compass') {
+      const x1 = 104, x2 = 342, y1 = 70, y2 = 222;
+      art += `<rect width="460" height="280" fill="${dark ? '#1e293b' : '#fefce8'}" />`;
+      for (let gx = 40; gx < 460; gx += 40) art += `<line x1="${gx}" y1="0" x2="${gx}" y2="280" stroke="${col.grid}" stroke-width="1" opacity="0.6" />`;
+      for (let gy = 40; gy < 280; gy += 40) art += `<line x1="0" y1="${gy}" x2="460" y2="${gy}" stroke="${col.grid}" stroke-width="1" opacity="0.6" />`;
+      art += `<g transform="translate(56,54)"><circle cx="0" cy="0" r="22" fill="${col.card}" stroke="${col.mut}" stroke-width="1.6" /><polygon points="0,-16 4,-4 0,-7 -4,-4" fill="#ef4444" /><polygon points="0,16 4,4 0,7 -4,4" fill="${col.mut}" /><polygon points="16,0 4,4 7,0 4,-4" fill="${col.b}" /><polygon points="-16,0 -4,4 -7,0 -4,-4" fill="${col.mut}" /><text x="0" y="-25" text-anchor="middle" font-size="10" font-weight="900" fill="#ef4444">N</text><text x="0" y="33" text-anchor="middle" font-size="10" font-weight="900" fill="${col.mut}">S</text><text x="29" y="3.5" text-anchor="middle" font-size="10" font-weight="900" fill="${col.b}">E</text><text x="-29" y="3.5" text-anchor="middle" font-size="10" font-weight="900" fill="${col.mut}">O</text></g>`;
+      art += `<circle cx="${x1}" cy="${y2}" r="7" fill="${col.ok}" stroke="#fff" stroke-width="2" /><circle cx="${x2}" cy="${y1}" r="7" fill="${col.c}" stroke="#fff" stroke-width="2" />`;
+      tri = drawOverlayTri([x2, y2], [x2, y1], [x1, y2], [402, 146], [223, 252], [190, 126]);
+    } else if (sc === 'boat') {
+      const fx = 124, sy = 216, ty = 64, bx = 346;
+      art += clouds() + sun(396, 44);
+      art += `<rect x="0" y="${sy}" width="460" height="64" fill="${water}" /><path d="M0 ${sy + 14} Q30 ${sy + 4} 60 ${sy + 14} T120 ${sy + 14} T180 ${sy + 14} T240 ${sy + 14} T300 ${sy + 14} T360 ${sy + 14} T420 ${sy + 14} T480 ${sy + 14}" fill="none" stroke="${waterDeep}" stroke-width="3" opacity="0.55" />`;
+      art += `<polygon points="${fx - 24},${sy + 8} ${fx + 24},${sy + 8} ${fx + 14},${sy - 14} ${fx - 14},${sy - 14}" fill="#64748b" /><polygon points="${fx - 14},${sy - 14} ${fx + 14},${sy - 14} ${fx + 9},${ty + 14} ${fx - 9},${ty + 14}" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5" /><rect x="${fx - 12}" y="${ty + 46}" width="24" height="22" fill="#ef4444" /><rect x="${fx - 13}" y="${ty + 96}" width="26" height="24" fill="#ef4444" /><rect x="${fx - 10}" y="${ty}" width="20" height="14" rx="2" fill="#facc15" /><polygon points="${fx - 12},${ty} ${fx + 12},${ty} ${fx},${ty - 12}" fill="#dc2626" />`;
+      art += `<polygon points="${bx - 22},${sy} ${bx + 22},${sy} ${bx + 14},${sy + 12} ${bx - 14},${sy + 12}" fill="#92400e" /><line x1="${bx}" y1="${sy}" x2="${bx}" y2="${sy - 32}" stroke="#78350f" stroke-width="2.5" /><polygon points="${bx + 2},${sy - 30} ${bx + 22},${sy - 4} ${bx + 2},${sy - 4}" fill="#ffffff" />`;
+      tri = drawOverlayTri([fx, sy], [fx, ty], [bx, sy], [64, 140], [235, 250], [268, 120]);
+    } else if (sc === 'slide') {
+      const lx = 136, rx = 342, ty = 78, gy = 228;
+      art += clouds() + sun(66, 44);
+      art += `<rect x="0" y="${gy}" width="460" height="52" fill="${grass}" /><rect x="0" y="${gy}" width="460" height="6" fill="${grassTop}" />`;
+      art += `<line x1="${lx - 14}" y1="${ty}" x2="${lx - 14}" y2="${gy}" stroke="#475569" stroke-width="4" /><line x1="${lx}" y1="${ty}" x2="${lx}" y2="${gy}" stroke="#475569" stroke-width="4" />`;
+      for (let yy = ty + 18; yy < gy; yy += 20) art += `<line x1="${lx - 14}" y1="${yy}" x2="${lx}" y2="${yy}" stroke="#94a3b8" stroke-width="3" />`;
+      art += `<rect x="${lx - 18}" y="${ty - 6}" width="32" height="8" rx="3" fill="#2563eb" /><path d="M${lx + 6} ${ty} L${rx} ${gy} L${rx - 14} ${gy} L${lx - 4} ${ty + 10} Z" fill="#facc15" stroke="#ca8a04" stroke-width="2" />`;
+      tri = drawOverlayTri([lx, gy], [lx, ty], [rx, gy], [72, 154], [239, 255], [278, 132]);
+    } else if (sc === 'roof') {
+      const cx = 230, halfW = 128, ty = 64, ey = 178, gy = 234;
+      const isTent = /tienda|campa|pirámide|banderín|equilátero|isósceles|tijera/i.test(prob.title + ' ' + prob.text);
+      art += clouds() + sun(70, 44);
+      art += `<rect x="0" y="${gy}" width="460" height="46" fill="${grass}" /><rect x="0" y="${gy}" width="460" height="6" fill="${grassTop}" />`;
+      if (isTent) {
+        art += `<polygon points="${cx - halfW},${gy} ${cx + halfW},${gy} ${cx},${ty}" fill="${dark ? '#0f766e' : '#14b8a6'}" stroke="${dark ? '#115e59' : '#0f766e'}" stroke-width="2.5" /><polygon points="${cx - 26},${gy} ${cx + 26},${gy} ${cx},${gy - 66}" fill="${dark ? '#0f172a' : '#134e4a'}" opacity="0.65" />`;
+        tri = drawOverlayTri([cx, gy], [cx, ty], [cx + halfW, gy], [166, 152], [294, 256], [338, 134]);
+      } else {
+        art += `<rect x="${cx - halfW + 18}" y="${ey}" width="${(halfW - 18) * 2}" height="${gy - ey}" fill="${dark ? '#475569' : '#fef3c7'}" stroke="${col.mut}" stroke-width="2" /><rect x="${cx - 18}" y="${ey + 18}" width="36" height="${gy - ey - 18}" rx="3" fill="${wood}" /><polygon points="${cx - halfW},${ey} ${cx + halfW},${ey} ${cx},${ty}" fill="${dark ? '#9a3412' : '#f97316'}" stroke="${dark ? '#7c2d12' : '#c2410c'}" stroke-width="2.5" />`;
+        tri = drawOverlayTri([cx, ey], [cx, ty], [cx + halfW, ey], [166, 124], [294, 206], [336, 108]);
+      }
+    } else if (sc === 'bridge') {
+      const px = 132, dy = 186, ty = 58, rx = 352;
+      art += clouds() + sun(396, 42);
+      art += `<rect x="0" y="218" width="460" height="62" fill="${water}" /><rect x="20" y="${dy}" width="420" height="12" rx="3" fill="#475569" /><line x1="28" y1="${dy + 6}" x2="432" y2="${dy + 6}" stroke="#facc15" stroke-width="2" stroke-dasharray="10 8" /><rect x="${px - 10}" y="${ty}" width="20" height="${228 - ty}" rx="3" fill="#94a3b8" stroke="#475569" stroke-width="2" />`;
+      [0.35, 0.65].forEach(f => { art += `<line x1="${px}" y1="${ty + 18}" x2="${lerp(px, rx, f).toFixed(1)}" y2="${dy}" stroke="#cbd5e1" stroke-width="1.6" />`; });
+      tri = drawOverlayTri([px, dy], [px, ty], [rx, dy], [70, 122], [242, 214], [278, 108]);
+    } else if (sc === 'drone') {
+      const px = 104, gy = 228, dx = 342, dy = 72;
+      const isPlane = /avión|helicóptero|radar/i.test(prob.title + ' ' + prob.text);
+      const isBalloon = /globo/i.test(prob.title + ' ' + prob.text);
+      art += clouds() + sun(72, 44);
+      art += `<rect x="0" y="${gy + 6}" width="460" height="46" fill="${grass}" /><rect x="0" y="${gy + 6}" width="460" height="6" fill="${grassTop}" />`;
+      art += `<circle cx="${px - 8}" cy="${gy - 22}" r="6" fill="${col.tx}" /><line x1="${px - 8}" y1="${gy - 16}" x2="${px - 8}" y2="${gy + 4}" stroke="${col.tx}" stroke-width="3.2" />`;
+      if (isBalloon) {
+        art += `<ellipse cx="${dx}" cy="${dy - 14}" rx="22" ry="26" fill="#ec4899" stroke="#fff" stroke-width="2" /><ellipse cx="${dx}" cy="${dy - 14}" rx="10" ry="26" fill="#facc15" /><rect x="${dx - 7}" y="${dy + 16}" width="14" height="10" rx="2" fill="${wood}" />`;
+      } else if (isPlane) {
+        art += `<ellipse cx="${dx}" cy="${dy}" rx="26" ry="9" fill="#f8fafc" stroke="#475569" stroke-width="2" /><polygon points="${dx - 10},${dy - 2} ${dx + 6},${dy - 22} ${dx + 12},${dy - 2}" fill="#3b82f6" /><polygon points="${dx - 24},${dy} ${dx - 32},${dy - 12} ${dx - 16},${dy}" fill="#ef4444" />`;
+      } else {
+        art += `<rect x="${dx - 18}" y="${dy - 5}" width="36" height="10" rx="5" fill="#334155" /><line x1="${dx - 26}" y1="${dy - 10}" x2="${dx - 10}" y2="${dy - 10}" stroke="#38bdf8" stroke-width="3" /><line x1="${dx + 10}" y1="${dy - 10}" x2="${dx + 26}" y2="${dy - 10}" stroke="#38bdf8" stroke-width="3" /><circle cx="${dx}" cy="${dy + 6}" r="4" fill="#ef4444" />`;
+      }
+      tri = drawOverlayTri([dx, gy], [dx, dy], [px, gy], [402, 150], [223, 256], [198, 128]);
+    } else if (sc === 'door_gate') {
+      const x1 = 122, y1 = 46, x2 = 338, y2 = 216;
+      art += `<rect x="0" y="${y2}" width="460" height="64" fill="${ground}" /><rect x="${x1 - 8}" y="${y1 - 8}" width="${x2 - x1 + 16}" height="${y2 - y1 + 16}" rx="6" fill="${wood}" /><rect x="${x1}" y="${y1}" width="${x2 - x1}" height="${y2 - y1}" fill="${woodLt}" stroke="#78350f" stroke-width="2" />`;
+      for (let px = x1 + 27; px < x2; px += 27) art += `<line x1="${px}" y1="${y1}" x2="${px}" y2="${y2}" stroke="#78350f" stroke-width="1.5" opacity="0.55" />`;
+      art += `<circle cx="${x2 - 16}" cy="${(y1 + y2) / 2}" r="5" fill="#fde047" />`;
+      tri = drawOverlayTri([x1, y2], [x1, y1], [x2, y2], [64, 132], [230, 248], [244, 118]);
+    } else if (sc === 'building') {
+      const bx = 148, gy = 230, ty = 48, rx = 348;
+      art += clouds() + sun(396, 42);
+      art += `<rect x="0" y="${gy}" width="460" height="50" fill="${ground}" /><line x1="0" y1="${gy}" x2="460" y2="${gy}" stroke="${col.mut}" stroke-width="2" /><rect x="48" y="${ty}" width="${bx - 48}" height="${gy - ty}" rx="3" fill="${dark ? '#334155' : '#64748b'}" stroke="#1e293b" stroke-width="2" />`;
+      for (let wy = ty + 16; wy < gy - 22; wy += 28) {
+        for (let wx = 64; wx < bx - 20; wx += 26) art += `<rect x="${wx}" y="${wy}" width="15" height="18" rx="2" fill="#fde047" opacity="0.88" />`;
+      }
+      tri = drawOverlayTri([bx, gy], [bx, ty], [rx, gy], [84, 144], [248, 255], [286, 126]);
+    } else if (sc === 'mountain') {
+      const lx = 86, rx = 348, gy = 230, ty = 82;
+      art += clouds() + sun(72, 42);
+      art += `<polygon points="160,${gy} 348,${ty} 455,${gy}" fill="${dark ? '#14532d' : '#22c55e'}" /><polygon points="318,108 348,${ty} 374,108 358,102 348,112 336,102" fill="#f8fafc" opacity="0.9" /><rect x="0" y="${gy}" width="460" height="50" fill="${grass}" />`;
+      art += `<line x1="${lx}" y1="${gy}" x2="${rx}" y2="${ty}" stroke="#334155" stroke-width="10" stroke-linecap="round" /><line x1="${lx}" y1="${gy}" x2="${rx}" y2="${ty}" stroke="#facc15" stroke-width="2" stroke-dasharray="8 7" />`;
+      tri = drawOverlayTri([rx, gy], [rx, ty], [lx, gy], [404, 156], [217, 255], [186, 134]);
+    } else {
+      const cx = 230, cy = 140, dx = 136, dy = 88;
+      art += `<rect width="460" height="280" fill="${dark ? '#0f172a' : '#f5f3ff'}" /><polygon points="${cx},${cy - dy} ${cx + dx},${cy} ${cx},${cy + dy} ${cx - dx},${cy}" fill="${dark ? '#312e81' : '#ddd6fe'}" stroke="${col.c}" stroke-width="2.5" /><line x1="${cx - dx}" y1="${cy}" x2="${cx + dx}" y2="${cy}" stroke="${col.b}" stroke-width="1.6" stroke-dasharray="5 4" opacity="0.7" /><line x1="${cx}" y1="${cy - dy}" x2="${cx}" y2="${cy + dy}" stroke="${col.a}" stroke-width="1.6" stroke-dasharray="5 4" opacity="0.7" />`;
+      tri = drawOverlayTri([cx, cy], [cx, cy - dy], [cx + dx, cy], [166, 98], [298, 168], [330, 82]);
+    }
+
+    svgEl.innerHTML = bg + art + tri;
+  }
+
+  const GUIDED_PROBLEMS = [
+    { id: 1, scene: 'ladder', title: 'Escalera contra la pared', text: 'Una escalera se apoya en una pared a 4 m de altura y su base queda a 3 m de la pared. ¿Cuánto mide la escalera?', ask: 'c', a: 4, b: 3, unit: 'm' },
+    { id: 2, scene: 'kite', title: 'Altura de una cometa', text: 'Vuelas una cometa con 13 m de hilo tenso. Si la distancia horizontal hasta el punto bajo la cometa es de 12 m, ¿a qué altura vuela?', ask: 'a', b: 12, c: 13, unit: 'm' },
+    { id: 3, scene: 'tv', title: 'Diagonal de una TV', text: 'Una pantalla de televisión mide 24 pulgadas de alto y 32 pulgadas de ancho. ¿De cuántas pulgadas es su diagonal?', ask: 'c', a: 24, b: 32, unit: 'pulg' },
+    { id: 4, scene: 'ramp', title: 'Rampa de acceso', text: 'Se construye una rampa para salvar un escalón de 1.5 m de altura con una base horizontal de 3.6 m. ¿Cuál es la longitud de la rampa?', ask: 'c', a: 1.5, b: 3.6, unit: 'm' },
+    { id: 5, scene: 'boat', title: 'Distancia a un faro', text: 'Desde lo alto de un faro de 15 m de altura se observa un bote en línea recta a 17 m de distancia. ¿A qué distancia horizontal está el bote del faro?', ask: 'b', a: 15, c: 17, unit: 'm' },
+    { id: 6, scene: 'field', title: 'Diagonal de cancha de fútbol', text: 'Un jugador corre en diagonal de una esquina a la esquina opuesta de una cancha de 60 m de ancho por 80 m de largo. ¿Cuántos metros recorre?', ask: 'c', a: 60, b: 80, unit: 'm' },
+    { id: 7, scene: 'pole_cable', title: 'Cable tensor de antena', text: 'Una antena vertical de 20 m se sujeta con un cable anclado en el suelo a 15 m de su base. ¿Cuántos metros mide el cable?', ask: 'c', a: 20, b: 15, unit: 'm' },
+    { id: 8, scene: 'tree_shadow', title: 'Árbol y su sombra', text: 'Un árbol proyecta una sombra de 6 m en el suelo. Si la distancia desde la punta de la sombra hasta la copa es de 10 m, ¿cuál es la altura del árbol?', ask: 'a', b: 6, c: 10, unit: 'm' },
+    { id: 9, scene: 'roof', title: 'Poste de tienda de campaña', text: 'Una tienda de campaña simétrica tiene lonas inclinadas de 2.9 m y la mitad de su base mide 2.1 m. ¿Cuál es la altura del poste central?', ask: 'a', b: 2.1, c: 2.9, unit: 'm' },
+    { id: 10, scene: 'bridge', title: 'Puente atirantado', text: 'Un cable tensor de 25 m une la punta de un pilar de 7 m de altura con el tablero horizontal del puente. ¿A qué distancia del pilar se fija el cable?', ask: 'b', a: 7, c: 25, unit: 'm' },
+    { id: 11, scene: 'slide', title: 'Longitud de una resbaladilla', text: 'Una resbaladilla infantil tiene 1.8 m de altura vertical y ocupa 2.4 m en el suelo. ¿Cuánto mide la rampa deslizante?', ask: 'c', a: 1.8, b: 2.4, unit: 'm' },
+    { id: 12, scene: 'roof', title: 'Viga de un tejado', text: 'Un tejado a dos aguas tiene una altura central de 2.4 m y la mitad del ancho de la casa mide 3.2 m. ¿Cuánto mide cada viga inclinada?', ask: 'c', a: 2.4, b: 3.2, unit: 'm' },
+    { id: 13, scene: 'ramp', title: 'Escalera eléctrica', text: 'Una escalera eléctrica mide 10 m de largo inclinado y cubre una distancia horizontal de 8 m. ¿Qué altura hay entre los dos pisos?', ask: 'a', b: 8, c: 10, unit: 'm' },
+    { id: 14, scene: 'boat', title: 'Mástil de un velero', text: 'La vela triangular de un velero tiene una base horizontal de 5 m y un borde inclinado de 13 m. ¿Cuánto mide el mástil vertical?', ask: 'a', b: 5, c: 13, unit: 'm' },
+    { id: 15, scene: 'drone', title: 'Vuelo de un dron', text: 'Un dron vuela a 9 m de altura y a 12 m de distancia horizontal del piloto. ¿A qué distancia en línea recta está del piloto?', ask: 'c', a: 9, b: 12, unit: 'm' },
+    { id: 16, scene: 'field', title: 'Nado diagonal en piscina', text: 'Una piscina rectangular mide 10 m de ancho y 24 m de largo. ¿Cuántos metros nada alguien que la cruza en línea recta en diagonal?', ask: 'c', a: 10, b: 24, unit: 'm' },
+    { id: 17, scene: 'door_gate', title: 'Ancho de un cuadro', text: 'Un marco rectangular mide 9 cm de alto y su diagonal mide 15 cm. ¿Cuánto mide el ancho del marco?', ask: 'b', a: 9, c: 15, unit: 'cm' },
+    { id: 18, scene: 'pole_cable', title: 'Poste de alumbrado', text: 'Un poste de 8 m de altura se asegura con un tirante de 10 m que llega hasta el piso. ¿A qué distancia de la base del poste se fija el tirante?', ask: 'b', a: 8, c: 10, unit: 'm' },
+    { id: 19, scene: 'zipline', title: 'Tirolesa en el parque', text: 'Una tirolesa sale de una plataforma de 12 m de altura y recorre 35 m en horizontal hasta llegar al suelo. ¿Cuál es la longitud del cable?', ask: 'c', a: 12, b: 35, unit: 'm' },
+    { id: 20, scene: 'building', title: 'Edificio y cable de seguridad', text: 'Un cable tenso de 26 m baja desde la azotea de un edificio hasta un punto en la acera situado a 10 m de la base. ¿Cuál es la altura del edificio?', ask: 'a', b: 10, c: 26, unit: 'm' },
+    { id: 21, scene: 'field', title: 'Atajo por una plaza', text: 'Una plaza rectangular mide 18 m por 24 m. Si cruzas por la diagonal en lugar de rodearla, ¿cuántos metros caminas?', ask: 'c', a: 18, b: 24, unit: 'm' },
+    { id: 22, scene: 'ladder', title: 'Escalera de biblioteca', text: 'Una escalera de 4 m se apoya en un librero alcanzando una altura de 3.2 m. ¿A qué distancia del librero está su base?', ask: 'b', a: 3.2, c: 4, unit: 'm' },
+    { id: 23, scene: 'mountain', title: 'Carretera en montaña', text: 'Un tramo recto de carretera sube una colina elevándose 16 m en vertical mientras avanza 30 m en horizontal. ¿Cuánto mide ese tramo de carretera?', ask: 'c', a: 16, b: 30, unit: 'm' },
+    { id: 24, scene: 'tv', title: 'Alto de una tableta', text: 'La pantalla de una tableta tiene una diagonal de 20 cm y un ancho de 16 cm. ¿Cuánto mide de alto?', ask: 'a', b: 16, c: 20, unit: 'cm' },
+    { id: 25, scene: 'drone', title: 'Globo aerostático atado', text: 'Un globo cautivo está sujeto por una cuerda tensa de 29 m. El viento lo desplaza 20 m horizontalmente respecto al anclaje. ¿A qué altura flota?', ask: 'a', b: 20, c: 29, unit: 'm' },
+    { id: 26, scene: 'door_gate', title: 'Refuerzo de un portón', text: 'Un portón rectangular de madera mide 1.5 m de alto y 2 m de ancho. ¿Cuánto debe medir el listón diagonal de refuerzo?', ask: 'c', a: 1.5, b: 2, unit: 'm' },
+    { id: 27, scene: 'tree_shadow', title: 'Pino gigante y su sombra', text: 'Un pino de 21 m de altura proyecta una sombra de 28 m. ¿Cuál es la distancia desde la copa hasta el extremo de su sombra?', ask: 'c', a: 21, b: 28, unit: 'm' },
+    { id: 28, scene: 'ramp', title: 'Base de rampa de skate', text: 'Una rampa recta de skate mide 6.5 m de superficie inclinada y alcanza 2.5 m de altura. ¿Cuánto mide su base horizontal?', ask: 'b', a: 2.5, c: 6.5, unit: 'm' },
+    { id: 29, scene: 'drone', title: 'Despegue de un avión', text: 'Un avión recorre 15 km en línea recta ascendente cubriendo 12 km sobre el terreno horizontal. ¿Qué altitud alcanzó?', ask: 'a', b: 12, c: 15, unit: 'km' },
+    { id: 30, scene: 'diamond', title: 'Lado de un jardín en rombo', text: 'Un jardín con forma de rombo tiene diagonales perpendiculares cuyas mitades miden 6 m y 8 m. ¿Cuánto mide cada lado exterior del rombo?', ask: 'c', a: 6, b: 8, unit: 'm' }
+  ].map(enrichProblem);
+
+  const SOLO_PROBLEMS = [
+    { id: 1, scene: 'compass', title: 'Ruta de un ciclista', text: 'Un ciclista avanza 8 km hacia el Este y luego 6 km hacia el Norte. ¿A qué distancia en línea recta se encuentra del punto de partida?', ask: 'c', a: 6, b: 8, unit: 'km' },
+    { id: 2, scene: 'roof', title: 'Altura de cabaña alpina', text: 'El techo simétrico de una cabaña tiene vigas inclinadas de 6.5 m y la mitad de su base mide 6 m. ¿Cuánto mide la altura central del techo?', ask: 'a', b: 6, c: 6.5, unit: 'm' },
+    { id: 3, scene: 'ladder', title: 'Escalera de bomberos', text: 'El camión de bomberos extiende una escalera de 15 m desde un punto situado a 9 m del edificio. ¿Qué altura alcanza en la fachada?', ask: 'a', b: 9, c: 15, unit: 'm' },
+    { id: 4, scene: 'tv', title: 'Diagonal de un monitor', text: 'Un monitor de computadora mide 21 cm de alto por 28 cm de ancho. ¿Cuánto mide su diagonal?', ask: 'c', a: 21, b: 28, unit: 'cm' },
+    { id: 5, scene: 'compass', title: 'Distancia en el plano', text: 'Un explorador camina 12 km al Este y luego 5 km al Norte en un mapa. ¿Cuál es la distancia directa desde el inicio hasta su destino?', ask: 'c', a: 5, b: 12, unit: 'km' },
+    { id: 6, scene: 'roof', title: 'Base de triángulo isósceles', text: 'Un frontón triangular isósceles tiene lados iguales de 26 m y una altura central de 24 m. ¿Cuánto mide la mitad de su base?', ask: 'b', a: 24, c: 26, unit: 'm' },
+    { id: 7, scene: 'slide', title: 'Tobogán acuático', text: 'Un tobogán recto de alberca tiene 3.6 m de altura y ocupa 4.8 m de longitud horizontal. ¿Cuál es el largo de la resbaladilla?', ask: 'c', a: 3.6, b: 4.8, unit: 'm' },
+    { id: 8, scene: 'building', title: 'Haz de reflector desde azotea', text: 'Un reflector en lo alto de una torre de 8 m apunta a un objetivo situado a 15 m horizontales de la base. ¿Cuánto viaja el haz de luz?', ask: 'c', a: 8, b: 15, unit: 'm' },
+    { id: 9, scene: 'boat', title: 'Cruce de un río en bote', text: 'Un bote intenta cruzar un río, pero la corriente lo desvía 24 m río abajo y recorre en total 30 m en diagonal. ¿Cuál es el ancho del río?', ask: 'b', a: 24, c: 30, unit: 'm' },
+    { id: 10, scene: 'door_gate', title: 'Soporte diagonal de librero', text: 'La parte trasera de un librero rectangular mide 90 cm de ancho y 120 cm de alto. ¿Cuánto mide una barra metálica en diagonal?', ask: 'c', a: 90, b: 120, unit: 'cm' },
+    { id: 11, scene: 'boat', title: 'Profundidad de un ancla', text: 'Un barco suelta 25 m de cadena tensa para anclar y la corriente lo aleja 15 m en horizontal respecto al ancla. ¿Cuál es la profundidad del agua?', ask: 'a', b: 15, c: 25, unit: 'm' },
+    { id: 12, scene: 'diamond', title: 'Espejo en forma de rombo', text: 'Un espejo en rombo tiene lados de 17 cm y la mitad de su diagonal horizontal mide 15 cm. ¿Cuánto mide la mitad de su diagonal vertical?', ask: 'a', b: 15, c: 17, unit: 'cm' },
+    { id: 13, scene: 'field', title: 'Tubería en un terreno', text: 'Un terreno rectangular mide 28 m de frente por 45 m de fondo. Se tenderá una tubería por la diagonal. ¿Cuántos metros de tubo se necesitan?', ask: 'c', a: 28, b: 45, unit: 'm' },
+    { id: 14, scene: 'zipline', title: 'Cable de teleférico', text: 'Un teleférico salva un desnivel vertical de 180 m avanzando 240 m en horizontal. ¿Cuál es la longitud del cable recto?', ask: 'c', a: 180, b: 240, unit: 'm' },
+    { id: 15, scene: 'compass', title: 'Coordenada faltante en GPS', text: 'Dos antenas están a 41 km en línea recta. Una se ubica 9 km al Norte de la otra. ¿Cuántos kilómetros las separan en dirección Este?', ask: 'b', a: 9, c: 41, unit: 'km' },
+    { id: 16, scene: 'ladder', title: 'Puntal sosteniendo un muro', text: 'Un puntal metálico de 3 m se apoya en el piso a 1.8 m de un muro vertical. ¿A qué altura del muro hace contacto?', ask: 'a', b: 1.8, c: 3, unit: 'm' },
+    { id: 17, scene: 'bridge', title: 'Cable de puente colgante', text: 'Desde una torre de puente de 12 m de altura se tiende un cable hasta un punto del tablero a 16 m de la torre. ¿Cuánto mide el cable?', ask: 'c', a: 12, b: 16, unit: 'm' },
+    { id: 18, scene: 'drone', title: 'Radar y helicóptero', text: 'Un helicóptero vuela a 1.6 km de altura y a 3 km horizontales de la torre de control. ¿Qué distancia directa registra el radar?', ask: 'c', a: 1.6, b: 3, unit: 'km' },
+    { id: 19, scene: 'pole_cable', title: 'Alcance de una grúa', text: 'Un cable tenso de 45 m une la punta de una torre grúa con una carga en el suelo. Si la torre mide 27 m de altura, ¿a qué distancia horizontal está la carga?', ask: 'b', a: 27, c: 45, unit: 'm' },
+    { id: 20, scene: 'roof', title: 'Altura de pirámide de cartón', text: 'Una maqueta piramidal tiene una apotema lateral de 20 cm y la mitad de su base cuadrada mide 12 cm. ¿Cuál es su altura vertical?', ask: 'a', b: 12, c: 20, unit: 'cm' },
+    { id: 21, scene: 'ramp', title: 'Banda transportadora', text: 'Una banda transportadora sube cajas a 11 m de altura a lo largo de 60 m horizontales. ¿Cuánto mide la longitud de la banda?', ask: 'c', a: 11, b: 60, unit: 'm' },
+    { id: 22, scene: 'tv', title: 'Ancho de pantalla de cine', text: 'Una pantalla de cine tiene una diagonal de 25 m y una altura de 15 m. ¿Cuál es el ancho de la pantalla?', ask: 'b', a: 15, c: 25, unit: 'm' },
+    { id: 23, scene: 'compass', title: 'Travesía de un barco', text: 'Un barco navega 48 km hacia el Oeste y luego 14 km hacia el Sur. ¿A qué distancia directa quedó del puerto?', ask: 'c', a: 14, b: 48, unit: 'km' },
+    { id: 24, scene: 'roof', title: 'Escalera de tijera abierta', text: 'Cada hoja de una escalera de tijera mide 2.5 m y al abrirla la mitad de su separación en el piso es de 0.7 m. ¿Qué altura vertical alcanza?', ask: 'a', b: 0.7, c: 2.5, unit: 'm' },
+    { id: 25, scene: 'mountain', title: 'Sendero de montaña', text: 'Un sendero recto sube una colina ganando 4.5 m de altura en 6 m de avance horizontal. ¿Cuál es la longitud del sendero?', ask: 'c', a: 4.5, b: 6, unit: 'm' },
+    { id: 26, scene: 'pole_cable', title: 'Altura de letrero vial', text: 'Un tirante de 3.7 m sostiene un poste de señalización anclándose a 3.5 m de su base. ¿A qué altura se sujetó el tirante?', ask: 'a', b: 3.5, c: 3.7, unit: 'm' },
+    { id: 27, scene: 'door_gate', title: 'Puerta de madera', text: 'Una puerta rectangular mide 2.1 m de alto y 2.8 m de ancho. ¿Cuánto mide un listón colocado en su diagonal?', ask: 'c', a: 2.1, b: 2.8, unit: 'm' },
+    { id: 28, scene: 'compass', title: 'Distancia entre A(1, 1) y B(8, 25)', text: 'Calcula la distancia exacta entre el punto A(1, 1) y el punto B(8, 25) en el plano cartesiano (Δx = 7, Δy = 24).', ask: 'c', a: 24, b: 7, unit: 'u' },
+    { id: 29, scene: 'tree_shadow', title: 'Sombra de un ciprés', text: 'Un ciprés de 12 m de alto está a 15 m en línea recta desde su punta hasta el extremo de su sombra. ¿Cuánto mide la sombra en el suelo?', ask: 'b', a: 12, c: 15, unit: 'm' },
+    { id: 30, scene: 'diamond', title: 'Semidiagonal de mesa romboidal', text: 'Una mesa en forma de rombo tiene lados de 1.3 m y una semidiagonal de 0.5 m. ¿Cuánto mide la otra semidiagonal?', ask: 'b', a: 0.5, c: 1.3, unit: 'm' }
+  ].map(enrichProblem);
+
+  const getFilteredIndices = (list, filter) => list.reduce((acc, p, i) => { if (filter === 'all' || (filter === 'hyp' && p.ask === 'c') || (filter === 'cat' && p.ask !== 'c')) acc.push(i); return acc; }, []);
+  function updateFilterButtons(cid, list, af) {
+    const hyp = list.filter(p => p.ask === 'c').length, cat = list.length - hyp, box = document.getElementById(cid); if (!box) return;
+    box.querySelectorAll('.filter-btn').forEach(btn => {
+      const f = btn.dataset.filter; btn.classList.toggle('active', f === af);
+      btn.textContent = f === 'all' ? `📋 Todos (${list.length})` : f === 'hyp' ? `🟣 Hipotenusa c (${hyp})` : `🔴🔵 Catetos a o b (${cat})`;
+    });
+  }
+  function getProblemFormulaInfo(p) {
+    if (p.ask === 'c') return { sideKey: 'hyp', formulaKey: 'c', formulaTxt: 'c² = a² + b²', op: '+', v1: p.a, v2: p.b, sq1: +(p.a * p.a).toFixed(4), sq2: +(p.b * p.b).toFixed(4), res: +(p.a * p.a + p.b * p.b).toFixed(4) };
+    if (p.ask === 'a') return { sideKey: 'cat', formulaKey: 'a', formulaTxt: 'a² = c² − b²', op: '−', v1: p.c, v2: p.b, sq1: +(p.c * p.c).toFixed(4), sq2: +(p.b * p.b).toFixed(4), res: +(p.c * p.c - p.b * p.b).toFixed(4) };
+    return { sideKey: 'cat', formulaKey: 'b', formulaTxt: 'b² = c² − a²', op: '−', v1: p.c, v2: p.a, sq1: +(p.c * p.c).toFixed(4), sq2: +(p.a * p.a).toFixed(4), res: +(p.c * p.c - p.a * p.a).toFixed(4) };
+  }
+
+  /* ==================== LÓGICA PESTAÑA 3: PRÁCTICA GUIADA ==================== */
+  const guidedState = { idx: 0, filter: 'all', completed: new Set(), step: 1, step1SideOk: false, sub1: '', sub2: '', sq1: '', sq2: '', sqRes: '', finalVal: '', fb: { msg: '', type: '' } };
+  const guidedSelect = document.getElementById('guidedSelect'), guidedProgressPill = document.getElementById('guidedProgressPill'), guidedTag = document.getElementById('guidedTag'), guidedStatement = document.getElementById('guidedStatement'), guidedSvg = document.getElementById('guidedSvg'), guidedStepDots = document.getElementById('guidedStepDots'), guidedWorkspace = document.getElementById('guidedWorkspace');
+
+  function loadGuidedProblem(i) { guidedState.idx = (i + GUIDED_PROBLEMS.length) % GUIDED_PROBLEMS.length; guidedState.step = 1; guidedState.step1SideOk = false; guidedState.sub1 = ''; guidedState.sub2 = ''; guidedState.sq1 = ''; guidedState.sq2 = ''; guidedState.sqRes = ''; guidedState.finalVal = ''; guidedState.fb = { msg: '', type: '' }; renderGuided(); }
+  function stepGuidedFiltered(d) { const idxs = getFilteredIndices(GUIDED_PROBLEMS, guidedState.filter); if (!idxs.length) return; const pos = idxs.indexOf(guidedState.idx); loadGuidedProblem(idxs[pos === -1 ? 0 : (pos + d + idxs.length) % idxs.length]); }
+  function renderGuided() {
+    updateFilterButtons('guidedFilters', GUIDED_PROBLEMS, guidedState.filter);
+    guidedSelect.innerHTML = getFilteredIndices(GUIDED_PROBLEMS, guidedState.filter).map(i => `<option value="${i}" ${i === guidedState.idx ? 'selected' : ''}>${guidedState.completed.has(i) ? '✅ ' : ''}#${GUIDED_PROBLEMS[i].id}. ${GUIDED_PROBLEMS[i].title}</option>`).join('');
+    guidedProgressPill.textContent = `Completados: ${guidedState.completed.size} / ${GUIDED_PROBLEMS.length}`;
+    const p = GUIDED_PROBLEMS[guidedState.idx], info = getProblemFormulaInfo(p);
+    guidedTag.className = 'prob-tag' + (guidedState.completed.has(guidedState.idx) ? ' done' : '');
+    guidedTag.textContent = `${guidedState.completed.has(guidedState.idx) ? '✅ ' : ''}Problema ${p.id} de 30 · ${p.title}`;
+    guidedStatement.textContent = p.text; renderProblemScene(guidedSvg, p, guidedState.step >= 5);
+    guidedStepDots.innerHTML = [1, 2, 3, 4].map(n => `<span class="step-dot ${n < guidedState.step ? 'done' : (n === guidedState.step ? 'current' : '')}">${n < guidedState.step ? '✓' : n}</span>`).join('');
+    let html = `<div class="alg-step-card ${guidedState.step === 1 ? 'active' : ''} ${guidedState.step > 1 ? 'completed' : ''}"><div class="alg-step-head"><span class="alg-step-title">${guidedState.step > 1 ? '✅' : '1️⃣'} Paso 1 · Lado y fórmula</span></div>`;
+    if (guidedState.step > 1) html += `<div class="eq-ref">Fórmula: <strong>${info.formulaTxt}</strong></div>`;
+    else {
+      html += `<div class="choice-row"><button type="button" class="choice-btn ${guidedState.step1SideOk && info.sideKey === 'hyp' ? 'picked-ok' : ''}" data-gside="hyp">Hipotenusa (c)</button><button type="button" class="choice-btn ${guidedState.step1SideOk && info.sideKey === 'cat' ? 'picked-ok' : ''}" data-gside="cat">Un cateto (a o b)</button></div>`;
+      if (guidedState.step1SideOk) html += `<div class="choice-row"><button type="button" class="choice-btn" data-gform="c">c² = a² + b²</button><button type="button" class="choice-btn" data-gform="a">a² = c² − b²</button><button type="button" class="choice-btn" data-gform="b">b² = c² − a²</button></div>`;
+      if (guidedState.fb.msg) html += `<div class="feedback show ${guidedState.fb.type}">${guidedState.fb.msg}</div>`;
+    }
+    html += `</div>`;
+    if (guidedState.step >= 2) {
+      html += `<div class="alg-step-card ${guidedState.step === 2 ? 'active' : ''} ${guidedState.step > 2 ? 'completed' : ''}"><div class="alg-step-head"><span class="alg-step-title">${guidedState.step > 2 ? '✅' : '2️⃣'} Paso 2 · Sustituye</span></div>`;
+      html += guidedState.step > 2 ? `<div class="eq-ref">${p.ask}² = (${fmtNum(info.v1)})² ${info.op} (${fmtNum(info.v2)})²</div>` : `<div class="eq-line"><span>${p.ask}² = (</span><input type="text" class="num-input" id="gSub1" value="${guidedState.sub1}" placeholder="?" /><span>)² ${info.op} (</span><input type="text" class="num-input" id="gSub2" value="${guidedState.sub2}" placeholder="?" /><span>)²</span></div><div class="btn-row" style="margin-top:8px"><button type="button" class="btn primary" id="btnGCheck2">✅ Comprobar</button></div>${guidedState.fb.msg ? `<div class="feedback show ${guidedState.fb.type}">${guidedState.fb.msg}</div>` : ''}`;
+      html += `</div>`;
+    }
+    if (guidedState.step >= 3) {
+      html += `<div class="alg-step-card ${guidedState.step === 3 ? 'active' : ''} ${guidedState.step > 3 ? 'completed' : ''}"><div class="alg-step-head"><span class="alg-step-title">${guidedState.step > 3 ? '✅' : '3️⃣'} Paso 3 · Cuadrados</span></div>`;
+      html += guidedState.step > 3 ? `<div class="eq-ref">${p.ask}² = ${fmtNum(info.sq1)} ${info.op} ${fmtNum(info.sq2)} = <strong>${fmtNum(info.res)}</strong></div>` : `<div class="eq-line"><span>${p.ask}² =</span><input type="text" class="num-input" id="gSq1" value="${guidedState.sq1}" placeholder="${fmtNum(info.v1)}²" /><span>${info.op}</span><input type="text" class="num-input" id="gSq2" value="${guidedState.sq2}" placeholder="${fmtNum(info.v2)}²" /><span>=</span><input type="text" class="num-input" id="gSqRes" value="${guidedState.sqRes}" placeholder="Total" /></div><div class="btn-row" style="margin-top:8px"><button type="button" class="btn primary" id="btnGCheck3">✅ Comprobar</button></div>${guidedState.fb.msg ? `<div class="feedback show ${guidedState.fb.type}">${guidedState.fb.msg}</div>` : ''}`;
+      html += `</div>`;
+    }
+    if (guidedState.step >= 4) {
+      html += `<div class="alg-step-card ${guidedState.step === 4 ? 'active' : 'completed'}"><div class="alg-step-head"><span class="alg-step-title">${guidedState.step > 4 ? '✅' : '4️⃣'} Paso 4 · Raíz cuadrada</span></div>`;
+      html += guidedState.step > 4 ? `<div class="victory-box"><h3>🎉 ¡Resuelto!</h3><div class="victory-formula">${p.ask} = √${fmtNum(info.res)} = <span class="txt-ok">${fmtNum(p.ans)} ${p.unit}</span></div><button type="button" class="btn success" id="btnGNextWin">Siguiente ▶</button></div>` : `<div class="eq-line"><span>${p.ask} = √${fmtNum(info.res)} =</span><input type="text" class="num-input lg" id="gFinal" value="${guidedState.finalVal}" placeholder="Respuesta" /><span class="unit-badge">${p.unit}</span></div><div class="btn-row" style="margin-top:8px"><button type="button" class="btn success" id="btnGCheck4">✅ Comprobar</button></div>${guidedState.fb.msg ? `<div class="feedback show ${guidedState.fb.type}">${guidedState.fb.msg}</div>` : ''}`;
+      html += `</div>`;
+    }
+    guidedWorkspace.innerHTML = html;
+    guidedWorkspace.querySelectorAll('[data-gside]').forEach(b => b.onclick = () => { if (b.dataset.gside === info.sideKey) { playTone('snap'); guidedState.step1SideOk = true; guidedState.fb = { msg: '✅ Elige la fórmula.', type: 'ok' }; renderGuided(); } else { playTone('error'); guidedState.fb = { msg: '❌ Revisa el ángulo de 90°.', type: 'err' }; renderGuided(); } });
+    guidedWorkspace.querySelectorAll('[data-gform]').forEach(b => b.onclick = () => { if (b.dataset.gform === info.formulaKey) { playTone('snap'); guidedState.step = 2; guidedState.fb = { msg: '', type: '' }; renderGuided(); } else { playTone('error'); guidedState.fb = { msg: '❌ Revisa cuál lado buscas.', type: 'err' }; renderGuided(); } });
+    const c2 = document.getElementById('btnGCheck2'); if (c2) c2.onclick = () => { const n1 = parseUserNum(document.getElementById('gSub1').value), n2 = parseUserNum(document.getElementById('gSub2').value); if ((Math.abs(n1 - info.v1) < 0.01 && Math.abs(n2 - info.v2) < 0.01) || (p.ask === 'c' && Math.abs(n1 - info.v2) < 0.01 && Math.abs(n2 - info.v1) < 0.01)) { playTone('snap'); guidedState.step = 3; guidedState.fb = { msg: '', type: '' }; renderGuided(); } else { playTone('error'); guidedState.fb = { msg: '❌ Revisa los valores.', type: 'err' }; renderGuided(); } };
+    const c3 = document.getElementById('btnGCheck3'); if (c3) c3.onclick = () => { const n1 = parseUserNum(document.getElementById('gSq1').value), n2 = parseUserNum(document.getElementById('gSq2').value), nr = parseUserNum(document.getElementById('gSqRes').value); if (((Math.abs(n1 - info.sq1) < 0.05 && Math.abs(n2 - info.sq2) < 0.05) || (p.ask === 'c' && Math.abs(n1 - info.sq2) < 0.05 && Math.abs(n2 - info.sq1) < 0.05)) && Math.abs(nr - info.res) < 0.05) { playTone('snap'); guidedState.step = 4; guidedState.fb = { msg: '', type: '' }; renderGuided(); } else { playTone('error'); guidedState.fb = { msg: '❌ Revisa tus cuadrados.', type: 'err' }; renderGuided(); } };
+    const c4 = document.getElementById('btnGCheck4'); if (c4) c4.onclick = () => { const v = parseUserNum(document.getElementById('gFinal').value); if (Math.abs(v - p.ans) <= 0.05) { guidedState.step = 5; guidedState.completed.add(guidedState.idx); playTone('win'); launchConfetti(60); renderGuided(); } else { playTone('error'); guidedState.fb = { msg: `❌ Calcula √${fmtNum(info.res)}.`, type: 'err' }; renderGuided(); } };
+    const nw = document.getElementById('btnGNextWin'); if (nw) nw.onclick = () => { playTone('click'); stepGuidedFiltered(1); };
+  }
+  document.querySelectorAll('#guidedFilters .filter-btn').forEach(b => b.addEventListener('click', () => { playTone('click'); guidedState.filter = b.dataset.filter; const idxs = getFilteredIndices(GUIDED_PROBLEMS, guidedState.filter); if (idxs.length && !idxs.includes(guidedState.idx)) loadGuidedProblem(idxs[0]); else renderGuided(); }));
+  guidedSelect.addEventListener('change', () => { playTone('click'); loadGuidedProblem(Number(guidedSelect.value)); });
+  document.getElementById('btnGuidedPrev').addEventListener('click', () => { playTone('click'); stepGuidedFiltered(-1); });
+  document.getElementById('btnGuidedNext').addEventListener('click', () => { playTone('click'); stepGuidedFiltered(1); });
+  document.getElementById('btnGuidedRand').addEventListener('click', () => { playTone('click'); const idxs = getFilteredIndices(GUIDED_PROBLEMS, guidedState.filter); loadGuidedProblem(idxs[Math.floor(Math.random() * idxs.length)]); });
+  document.getElementById('btnGuidedReset').addEventListener('click', () => { playTone('click'); loadGuidedProblem(guidedState.idx); });
+
+  /* ==================== LÓGICA PESTAÑA 4: MODO RETO · SOLO ==================== */
+  const soloState = { idx: 0, filter: 'all', solved: new Set(), score: 0, streak: 0, attempts: {}, showSol: false, inputVal: '', fb: { msg: '', type: '' } };
+  const soloSelect = document.getElementById('soloSelect'), soloSolvedPill = document.getElementById('soloSolvedPill'), soloScorePill = document.getElementById('soloScorePill'), soloStreakPill = document.getElementById('soloStreakPill'), soloTag = document.getElementById('soloTag'), soloStatement = document.getElementById('soloStatement'), soloSvg = document.getElementById('soloSvg'), soloWorkspace = document.getElementById('soloWorkspace');
+  function loadSoloProblem(i) { soloState.idx = (i + SOLO_PROBLEMS.length) % SOLO_PROBLEMS.length; soloState.showSol = false; soloState.inputVal = ''; soloState.fb = { msg: '', type: '' }; renderSolo(); }
+  function stepSoloFiltered(d) { const idxs = getFilteredIndices(SOLO_PROBLEMS, soloState.filter); if (!idxs.length) return; const pos = idxs.indexOf(soloState.idx); loadSoloProblem(idxs[pos === -1 ? 0 : (pos + d + idxs.length) % idxs.length]); }
+  function renderSolo() {
+    updateFilterButtons('soloFilters', SOLO_PROBLEMS, soloState.filter);
+    soloSelect.innerHTML = getFilteredIndices(SOLO_PROBLEMS, soloState.filter).map(i => `<option value="${i}" ${i === soloState.idx ? 'selected' : ''}>${soloState.solved.has(i) ? '✅ ' : ''}#${SOLO_PROBLEMS[i].id}. ${SOLO_PROBLEMS[i].title}</option>`).join('');
+    soloSolvedPill.textContent = `Resueltos: ${soloState.solved.size} / ${SOLO_PROBLEMS.length}`; soloScorePill.textContent = `Puntos: ${soloState.score}`; soloStreakPill.textContent = `Racha: 🔥 ${soloState.streak}`;
+    const p = SOLO_PROBLEMS[soloState.idx], info = getProblemFormulaInfo(p), isSolved = soloState.solved.has(soloState.idx), fails = soloState.attempts[soloState.idx] || 0;
+    soloTag.className = 'prob-tag' + (isSolved ? ' done' : ''); soloTag.textContent = `${isSolved ? '✅ ' : ''}Reto ${p.id} de 30 · ${p.title}`; soloStatement.textContent = p.text; renderProblemScene(soloSvg, p, isSolved || soloState.showSol);
+    let html = `<div class="solo-answer-box">`;
+    if (isSolved) html += `<div class="victory-box" style="margin-top:0"><h3>🏆 ¡Reto superado!</h3><div class="victory-formula">${p.ask} = <span class="txt-ok">${fmtNum(p.ans)} ${p.unit}</span></div><button type="button" class="btn success" id="btnSoloNextWin">Siguiente ▶</button></div>`;
+    else html += `<div class="solo-input-row"><span style="font-weight:900;font-size:1.15rem">${p.ask} =</span><input type="text" class="num-input lg" id="soloInput" value="${soloState.inputVal}" placeholder="0.0" /><span class="unit-badge">${p.unit}</span></div><div class="btn-row"><button type="button" class="btn success" id="btnSoloVerify">✅ Verificar</button>${fails >= 2 ? `<button type="button" class="btn hint-btn" id="btnSoloToggleSol">${soloState.showSol ? '🙈 Ocultar' : '👁️ Ver solución'}</button>` : ''}</div>${soloState.fb.msg ? `<div class="feedback show ${soloState.fb.type}">${soloState.fb.msg}</div>` : ''}${soloState.showSol ? `<div class="sol-reveal"><h4>👁️ Solución</h4><div class="sol-line">${info.formulaTxt} → ${p.ask}² = ${fmtNum(info.res)} → ${p.ask} = ${fmtNum(p.ans)} ${p.unit}</div></div>` : ''}`;
+    soloWorkspace.innerHTML = html + `</div>`;
+    const bv = document.getElementById('btnSoloVerify'); if (bv) bv.onclick = () => { const v = parseUserNum(document.getElementById('soloInput').value); if (Math.abs(v - p.ans) <= 0.05) { soloState.solved.add(soloState.idx); soloState.score += 10 + soloState.streak * 2; soloState.streak++; playTone('win'); launchConfetti(80); renderSolo(); } else { soloState.attempts[soloState.idx] = fails + 1; soloState.streak = 0; playTone('error'); soloState.fb = { msg: '❌ Incorrecto. Revisa tu operación.', type: 'err' }; renderSolo(); } };
+    const bs = document.getElementById('btnSoloToggleSol'); if (bs) bs.onclick = () => { playTone('click'); soloState.showSol = !soloState.showSol; renderSolo(); };
+    const bn = document.getElementById('btnSoloNextWin'); if (bn) bn.onclick = () => { playTone('click'); stepSoloFiltered(1); };
+  }
+  document.querySelectorAll('#soloFilters .filter-btn').forEach(b => b.addEventListener('click', () => { playTone('click'); soloState.filter = b.dataset.filter; const idxs = getFilteredIndices(SOLO_PROBLEMS, soloState.filter); if (idxs.length && !idxs.includes(soloState.idx)) loadSoloProblem(idxs[0]); else renderSolo(); }));
+  soloSelect.addEventListener('change', () => { playTone('click'); loadSoloProblem(Number(soloSelect.value)); });
+  document.getElementById('btnSoloPrev').addEventListener('click', () => { playTone('click'); stepSoloFiltered(-1); });
+  document.getElementById('btnSoloNext').addEventListener('click', () => { playTone('click'); stepSoloFiltered(1); });
+  document.getElementById('btnSoloRand').addEventListener('click', () => { playTone('click'); const idxs = getFilteredIndices(SOLO_PROBLEMS, soloState.filter); loadSoloProblem(idxs[Math.floor(Math.random() * idxs.length)]); });
+
+  applyUiScale(); renderGeo(); renderAlg(); renderGuided(); renderSolo();
+});
+</script>
+</body>
+</html>
